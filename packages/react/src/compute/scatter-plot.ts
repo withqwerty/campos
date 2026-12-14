@@ -88,12 +88,7 @@ export type ScatterPlotRegionInput = {
   label?: string | undefined;
   textColor?: string | undefined;
   labelPosition?:
-    | "top-left"
-    | "top-right"
-    | "bottom-left"
-    | "bottom-right"
-    | "center"
-    | undefined;
+    "top-left" | "top-right" | "bottom-left" | "bottom-right" | "center" | undefined;
   labelMode?: "none" | "buffer" | "avoid" | undefined;
 };
 

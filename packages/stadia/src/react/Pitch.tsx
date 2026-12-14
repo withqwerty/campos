@@ -35,8 +35,7 @@ export type PitchMarkingsConfig = {
  * Use this when marks near touchlines or goal lines would otherwise be clipped.
  */
 export type PitchPadding =
-  | number
-  | { top: number; right: number; bottom: number; left: number };
+  number | { top: number; right: number; bottom: number; left: number };
 
 export type PitchProps = {
   /**

@@ -96,9 +96,7 @@ export function getFormationPositions(
     throw new Error(`unknown formation: ${key}`);
   }
 
-  return Object.freeze(
-    raw.map((position) => Object.freeze({ ...position })),
-  ) as readonly FormationPositionEntry[];
+  return Object.freeze(raw.map((position) => Object.freeze({ ...position })));
 }
 
 export function getFormationSlot(

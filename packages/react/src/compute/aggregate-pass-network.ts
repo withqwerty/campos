@@ -8,9 +8,7 @@ import { deriveInitials } from "./pass-network-transforms.js";
 // ---------------------------------------------------------------------------
 
 export type PassNetworkTimeWindow =
-  | "untilFirstSub"
-  | "fullMatch"
-  | readonly [number, number];
+  "untilFirstSub" | "fullMatch" | readonly [number, number];
 
 export type PassNetworkSubstitution = {
   /** Minute of the substitution. */

@@ -18,7 +18,7 @@ const packages = [
     validate(module) {
       assert.equal(typeof module.fromOpta?.shots, "function");
       assert.equal(typeof module.fromStatsBomb?.shots, "function");
-      assert.equal(typeof module.fromWhoScored?.events, "function");
+      assert.equal(typeof module.fromWyscout?.events, "function");
     },
   },
   {

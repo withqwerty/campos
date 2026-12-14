@@ -84,7 +84,7 @@ export function usePassFlowFilters(
             keyof PassFlowFilters,
             PassFlowFilters[keyof PassFlowFilters],
           ][];
-          return Object.fromEntries(entries) as PassFlowFilters;
+          return Object.fromEntries(entries);
         }
         return { ...prev, [key]: value };
       });

@@ -78,7 +78,7 @@ function crc32(bytes: Uint8Array): number {
 function adler32(bytes: Uint8Array): number {
   let a = 1;
   let b = 0;
-  for (let i = 0; i < bytes.length; ) {
+  for (let i = 0; i < bytes.length;) {
     const chunkEnd = Math.min(i + ADLER32_NMAX, bytes.length);
     for (; i < chunkEnd; i += 1) {
       a += bytes[i] ?? 0;
@@ -103,7 +103,7 @@ function makePngChunk(type: string, data: Uint8Array): Uint8Array {
 function buildStoredZlib(data: Uint8Array): Uint8Array {
   const chunks: Uint8Array[] = [new Uint8Array([0x78, 0x01])];
 
-  for (let offset = 0; offset < data.length; ) {
+  for (let offset = 0; offset < data.length;) {
     const blockLength = Math.min(0xffff, data.length - offset);
     const isFinal = offset + blockLength >= data.length;
     const header = new Uint8Array(5);

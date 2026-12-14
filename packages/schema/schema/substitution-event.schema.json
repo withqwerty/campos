@@ -90,7 +90,7 @@
     },
     "provider": {
       "type": "string",
-      "description": "Source provider identifier such as opta, statsbomb, or whoscored."
+      "description": "Source provider identifier such as opta, statsbomb, or wyscout."
     },
     "providerEventId": {
       "type": "string",

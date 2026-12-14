@@ -3,10 +3,26 @@ import { describe, expect, it } from "vitest";
 import type { MatchContext } from "@withqwerty/campos-schema";
 
 import { fromOpta } from "../../src/index";
+import { toStatsPerformOptaEvents } from "../../src/statsperform/helpers.js";
 
-import manUtdVsSpurs from "../fixtures/opta/raw-shots-man-utd-vs-spurs.json";
-import evertonVsWatford from "../fixtures/opta/raw-goal-everton-vs-watford.json";
 import matchEventsSample from "../fixtures/opta/raw-match-events-sample.json";
+// Public Stats Perform MA3 data (kloppy test fixtures): same F24-style event
+// fields that fromOpta consumes.
+import hamburgVsSandhausen from "../fixtures/statsperform/raw-match-events-full-hamburg-vs-sandhausen-ma3.json";
+
+const hamburgHomeId = "75xi6hloabmnjn2kzgj1g8h1s";
+const hamburgAwayId = "884uzyf1wosc7ykji6e18gifp";
+const hamburgEvents = toStatsPerformOptaEvents(hamburgVsSandhausen.liveData.event);
+// Hamburger SV (home) attack increasing-x in P1 and decreasing-x in P2.
+const hamburgContext: MatchContext = {
+  matchId: hamburgVsSandhausen.matchInfo.id,
+  homeTeamId: hamburgHomeId,
+  awayTeamId: hamburgAwayId,
+  periods: {
+    firstHalf: { homeAttacksToward: "increasing-x" },
+    secondHalf: { homeAttacksToward: "decreasing-x" },
+  },
+};
 
 describe("fromOpta.shots", () => {
   it("maps qualifier 140/141 to endX/endY when the Opta feed includes shot end coordinates", () => {
@@ -42,74 +58,110 @@ describe("fromOpta.shots", () => {
   }
 
   it("normalizes raw Opta shot events into Campos shot entities", () => {
-    const [home, away] = manUtdVsSpurs.matchInfo.contestant as unknown as [
-      { id: string },
-      { id: string },
-    ];
-    const shots = fromOpta.shots(
-      manUtdVsSpurs.liveData.event,
-      buildMatchContext(home.id, away.id, manUtdVsSpurs.matchInfo.id),
-    );
+    const shots = fromOpta.shots(hamburgEvents, hamburgContext);
 
-    expect(shots).toHaveLength(3);
+    // 33 shot-type events (typeIds 13, 15, 16) in the full match.
+    expect(shots).toHaveLength(33);
 
-    // Spurs (away) attacks increasing-x in P1 → no rotation, raw y preserved.
+    // Away shot in P1 where home attacks increasing-x → rotated 180°.
     expect(shots[0]).toMatchObject({
       kind: "shot",
-      id: `${manUtdVsSpurs.matchInfo.id}:299839800`,
-      teamId: "22doj4sgsocqpxw45h607udje",
-      playerName: "C. Eriksen",
-      x: 90.2,
-      y: 61,
-      outcome: "off-target",
-      bodyPart: "left-foot",
+      id: `${hamburgVsSandhausen.matchInfo.id}:2328591557`,
+      teamId: hamburgAwayId,
+      playerName: "A. Esswein",
+      outcome: "blocked",
+      bodyPart: "right-foot",
       context: "regular-play",
       xg: null,
     });
+    expect(shots[0]?.x).toBeCloseTo(14.6, 5);
+    expect(shots[0]?.y).toBeCloseTo(84.5, 5);
 
+    // Home shot in P1 where home attacks increasing-x → no rotation.
     expect(shots[1]).toMatchObject({
-      id: `${manUtdVsSpurs.matchInfo.id}:2033239262`,
-      playerName: "K. Walker",
+      id: `${hamburgVsSandhausen.matchInfo.id}:2328592323`,
+      teamId: hamburgHomeId,
+      playerName: "M. Wintzheimer",
       outcome: "saved",
-      bodyPart: "right-foot",
-      y: 35.3,
+      bodyPart: "head",
+      x: 92.1,
+      y: 34.9,
       isOwnGoal: false,
     });
 
-    expect(shots[2]).toMatchObject({
-      id: `${manUtdVsSpurs.matchInfo.id}:2129684969`,
-      playerName: "T. Alderweireld",
-      outcome: "blocked",
-      bodyPart: "head",
+    const cornerShot = shots.find((shot) => shot.providerEventId === "2328613905");
+    expect(cornerShot).toMatchObject({
+      playerName: "M. Wintzheimer",
+      outcome: "saved",
+      bodyPart: "right-foot",
       context: "from-corner",
+    });
+
+    const offTarget = shots.find((shot) => shot.providerEventId === "2328594985");
+    expect(offTarget).toMatchObject({
+      playerName: "R. Glatzel",
+      outcome: "off-target",
+    });
+  });
+
+  it("reports the three goals of the full match, including the penalty", () => {
+    const shots = fromOpta.shots(hamburgEvents, hamburgContext);
+
+    const goals = shots.filter((shot) => shot.outcome === "goal");
+    expect(goals.map((shot) => shot.playerName)).toEqual([
+      "D. Kinsombi",
+      "J. Bachmann",
+      "M. Heyer",
+    ]);
+    expect(shots.find((shot) => shot.providerEventId === "2328646979")).toMatchObject({
+      context: "penalty",
+      isPenalty: true,
     });
   });
 
   it("drops own goals from the shot adapter output", () => {
-    const [home, away] = manUtdVsSpurs.matchInfo.contestant as unknown as [
-      { id: string },
-      { id: string },
+    const events = [
+      {
+        id: 21,
+        eventId: 21,
+        typeId: 16,
+        periodId: 1,
+        timeMin: 30,
+        timeSec: 0,
+        contestantId: "home",
+        outcome: 1,
+        x: 3,
+        y: 50,
+        qualifier: [{ qualifierId: 28 }],
+      },
     ];
-    const shots = fromOpta.shots(
-      manUtdVsSpurs.liveData.event,
-      buildMatchContext(home.id, away.id, manUtdVsSpurs.matchInfo.id),
-    );
+    const context = buildMatchContext("home", "away", "m1");
 
-    expect(shots.find((shot) => shot.providerEventId === "1820237373")).toBeUndefined();
+    expect(fromOpta.shots(events, context)).toEqual([]);
   });
 
   it("reads xG when the raw Opta event carries qualifier 213", () => {
-    const [home, away] = evertonVsWatford.matchInfo.contestant as unknown as [
-      { id: string },
-      { id: string },
-    ];
     const shots = fromOpta.shots(
-      evertonVsWatford.liveData.event,
-      buildMatchContext(home.id, away.id, evertonVsWatford.matchInfo.id),
+      [
+        {
+          id: 22,
+          eventId: 22,
+          typeId: 16,
+          periodId: 1,
+          timeMin: 18,
+          timeSec: 30,
+          contestantId: "away",
+          outcome: 1,
+          x: 88,
+          y: 46,
+          qualifier: [{ qualifierId: 20 }, { qualifierId: 213, value: "0.24" }],
+        },
+      ],
+      // Away attacks increasing-x in P1 → no rotation, raw y preserved.
+      buildMatchContext("home", "away", "m1"),
     );
 
     expect(shots).toHaveLength(1);
-    // Watford (away) attacks increasing-x in P1 → no rotation, raw y preserved.
     expect(shots[0]).toMatchObject({
       kind: "shot",
       outcome: "goal",
@@ -136,7 +188,7 @@ describe("fromOpta.shots", () => {
           outcome: 1,
           x: 92.7,
           y: 49.0,
-          playerName: "J. Matip",
+          playerName: "Player One",
           qualifier: [{ qualifierId: 321, value: "0.094" }, { qualifierId: 15 }],
         },
         {
@@ -150,7 +202,7 @@ describe("fromOpta.shots", () => {
           outcome: 1,
           x: 89.5,
           y: 49.8,
-          playerName: "L. Torreira",
+          playerName: "Player Two",
           qualifier: [{ qualifierId: 321, value: "0.099" }, { qualifierId: 20 }],
         },
       ],
@@ -179,7 +231,7 @@ describe("fromOpta.shots", () => {
     const shots = fromOpta.shots(
       [
         {
-          id: 564806028,
+          id: 19,
           eventId: 19,
           typeId: 13,
           periodId: 1,
@@ -189,7 +241,7 @@ describe("fromOpta.shots", () => {
           outcome: 1,
           x: 75.5,
           y: 75.3,
-          playerName: "A. Robertson",
+          playerName: "Player Three",
           qualifier: [{ qualifierId: 72 }, { qualifierId: 321, value: "0.0225" }],
         },
       ],
@@ -546,21 +598,41 @@ describe("fromOpta.events", () => {
   }
 
   it("includes own goals and disallowed goals in events output", () => {
-    const [home, away] = manUtdVsSpurs.matchInfo.contestant as unknown as [
-      { id: string },
-      { id: string },
+    const context = buildMatchContext("home", "away", "m1");
+    const rawEvents = [
+      {
+        id: 31,
+        eventId: 31,
+        typeId: 16,
+        periodId: 1,
+        timeMin: 30,
+        timeSec: 0,
+        contestantId: "home",
+        outcome: 1,
+        x: 3,
+        y: 50,
+        qualifier: [{ qualifierId: 28 }],
+      },
+      {
+        id: 32,
+        eventId: 32,
+        typeId: 16,
+        periodId: 1,
+        timeMin: 32,
+        timeSec: 0,
+        contestantId: "home",
+        outcome: 1,
+        x: 91,
+        y: 52,
+        qualifier: [{ qualifierId: 8 }],
+      },
     ];
-    const events = fromOpta.events(
-      manUtdVsSpurs.liveData.event,
-      buildMatchContext(home.id, away.id, manUtdVsSpurs.matchInfo.id),
-    );
 
-    // events() is loss-aware — includes own goals that shots() drops
-    expect(events.length).toBeGreaterThanOrEqual(
-      fromOpta.shots(
-        manUtdVsSpurs.liveData.event,
-        buildMatchContext(home.id, away.id, manUtdVsSpurs.matchInfo.id),
-      ).length,
-    );
+    // events() is loss-aware — includes own goals and disallowed goals that
+    // shots() drops.
+    expect(fromOpta.shots(rawEvents, context)).toEqual([]);
+    const events = fromOpta.events(rawEvents, context);
+    expect(events.map((event) => event.providerEventId)).toEqual(["31", "32"]);
+    expect(events[0]).toMatchObject({ kind: "shot", isOwnGoal: true });
   });
 });

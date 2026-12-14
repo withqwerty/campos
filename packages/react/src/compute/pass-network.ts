@@ -171,9 +171,7 @@ export type PassNetworkLegendColorRow =
     };
 
 export type PassNetworkLegendRow =
-  | PassNetworkLegendSizeRow
-  | PassNetworkLegendWidthRow
-  | PassNetworkLegendColorRow;
+  PassNetworkLegendSizeRow | PassNetworkLegendWidthRow | PassNetworkLegendColorRow;
 
 export type PassNetworkLegendModel = {
   rows: PassNetworkLegendRow[];

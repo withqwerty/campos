@@ -3,9 +3,8 @@
  *
  * Source: final 2023-24 PL standings, reconstructed from
  * https://fbref.com/en/comps/9/2023-2024/2023-2024-Premier-League-Stats
- * and cross-referenced with Understat's league-chemp.json snapshot in
- * /Volumes/WQ/projects/www/data/understat/league-chemp.json
- * (snapshot at point of extraction differs from final but table ranking
+ * and cross-referenced with a snapshot of Understat's league table (the
+ * snapshot at point of extraction differs from final but table ranking
  * matches; we use Sheffield Utd → Manchester City ascending by points).
  * Extracted: 2026-04-19.
  *

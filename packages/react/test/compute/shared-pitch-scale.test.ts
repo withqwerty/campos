@@ -84,7 +84,7 @@ describe("computeSharedPitchScale", () => {
       computeSharedPitchScale([{ xg: Number.NaN }], {
         size: (team) => team.xg,
       }),
-    ).toThrowError(
+    ).toThrow(
       '[computeSharedPitchScale] accessor "size" returned a non-finite value for item at index 0.',
     );
   });
@@ -96,7 +96,7 @@ describe("computeSharedPitchScale", () => {
           pressure: (team) => team.pressure,
         },
       }),
-    ).toThrowError(
+    ).toThrow(
       '[computeSharedPitchScale] accessor "meta.pressure" returned a non-finite value for item at index 0.',
     );
   });

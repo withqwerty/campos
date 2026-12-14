@@ -433,7 +433,6 @@ const TITLE_CASE_MAP = {
   opta: "Opta",
   statsbomb: "StatsBomb",
   wyscout: "Wyscout",
-  whoscored: "WhoScored",
   understat: "Understat",
   fbref: "FBref",
   sofascore: "Sofascore",
@@ -447,7 +446,7 @@ function buildAdapterJson(adapter, matrix) {
   let tier = "unknown";
   let notes = "";
 
-  if (["Opta", "StatsBomb", "Wyscout", "WhoScored"].includes(matrixKey)) {
+  if (["Opta", "StatsBomb", "Wyscout"].includes(matrixKey)) {
     tier = "main";
   } else if (matrix.adapters.narrow[matrixKey]) {
     tier = "narrow";

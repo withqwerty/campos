@@ -33,9 +33,7 @@ export type StyleValueMap<TValue, TContext> = {
  * `createExportFrameSpec`.
  */
 export type StyleValue<TValue, TContext> =
-  | TValue
-  | StyleValueMap<TValue, TContext>
-  | ((context: TContext) => TValue | undefined);
+  TValue | StyleValueMap<TValue, TContext> | ((context: TContext) => TValue | undefined);
 
 function isStyleValueMap<TValue, TContext>(
   value: StyleValue<TValue, TContext>,
@@ -68,5 +66,5 @@ export function resolveStyleValue<TValue, TContext>(
     }
     return value.values[String(key)] ?? value.fallback;
   }
-  return value as TValue;
+  return value;
 }

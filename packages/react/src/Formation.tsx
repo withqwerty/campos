@@ -68,11 +68,7 @@ export type MarkerSlotContext = {
 export type MarkerSlotContent = ReactNode | ReactNode[] | null | undefined | false;
 
 export type FormationLegendPlacement =
-  | "none"
-  | "top"
-  | "bottom"
-  | "top-left"
-  | "top-right";
+  "none" | "top" | "bottom" | "top-left" | "top-right";
 
 export type FormationTeamSpec = {
   label?: string;

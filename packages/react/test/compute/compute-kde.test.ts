@@ -95,7 +95,7 @@ describe("computeKDE", () => {
   it("filters out null and non-finite coordinates", () => {
     const events: KDEEvent[] = [
       { x: 50, y: 50 },
-      { x: null as unknown as number, y: 50 },
+      { x: null, y: 50 },
       { x: 50, y: Number.NaN },
       { x: Number.POSITIVE_INFINITY, y: 20 },
     ];

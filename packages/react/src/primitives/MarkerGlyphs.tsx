@@ -300,8 +300,7 @@ export function MarkerPhotoCutout(ctx: MarkerGlyphContext): ReactElement {
 export type MarkerGlyphPreset = "circle" | "photo" | "photo-cutout" | "shirt";
 
 export type MarkerGlyphConfig =
-  | MarkerGlyphPreset
-  | ((ctx: MarkerGlyphContext) => ReactElement);
+  MarkerGlyphPreset | ((ctx: MarkerGlyphContext) => ReactElement);
 
 /**
  * Resolve a `glyph` config to a render function. String presets map to

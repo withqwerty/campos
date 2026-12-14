@@ -2,7 +2,7 @@
 
 Provider-specific football data normalization for TypeScript.
 
-`@withqwerty/campos-adapters` turns raw Opta, StatsBomb, WhoScored, Wyscout,
+`@withqwerty/campos-adapters` turns raw Opta, StatsBomb, Wyscout,
 reference-backed provider payloads such as Stats Perform / Impect / Sportec, and
 narrow scrape-backed rows into stable first-stage Campos products such as
 `Event[]`, `ShotEvent[]`, `PassEvent[]`, `MatchLineups`, `FormationTeamData`, and
@@ -139,23 +139,8 @@ Notes:
   the separate lineup feed provides the match-day squad, while `Starting XI`,
   `Substitution`, and `Tactical Shift` events provide formation and lineup changes.
 - `formations()` now ships as a narrow projection from that richer team-sheet surface.
-- Current StatsBomb lineup support is still narrower than WhoScored:
+- Current StatsBomb lineup support is narrow:
   no captain flag, no explicit player coordinates, and no promise of full tactical-state reconstruction.
-
-### WhoScored
-
-- `fromWhoScored.events(matchData, matchInfo)`
-- `fromWhoScored.shots(matchData, matchInfo)`
-- `fromWhoScored.passes(matchData, matchInfo)`
-- `fromWhoScored.formations(teamData)`
-- `fromWhoScored.matchLineups(matchData, matchInfo)`
-
-Notes:
-
-- Best current `matchLineups()` implementation.
-- Self-contained match-centre blobs make the lineup/team-sheet surface richer here
-  than on other providers.
-- Current WhoScored path is weaker on xG than Opta or StatsBomb.
 
 ### Wyscout
 
@@ -278,13 +263,11 @@ Notes:
 ## Example
 
 ```ts
-import { fromOpta, fromWhoScored } from "@withqwerty/campos-adapters";
+import { fromOpta } from "@withqwerty/campos-adapters";
 
 const optaShots = fromOpta.shots(rawEvents, matchContext);
 const optaPasses = fromOpta.passes(rawEvents, matchContext);
 const optaEvents = fromOpta.events(rawEvents, matchContext);
-
-const whoScoredLineups = fromWhoScored.matchLineups(matchData, matchInfo);
 ```
 
 From there you can:
@@ -302,7 +285,6 @@ Current provider fixtures include:
 
 - Opta event fragments for normalization and lineup tests
 - StatsBomb open-data fragments for regulation shots, penalties, and extra-time/shootout behavior
-- WhoScored match-centre fragments for formation and lineup decoding
 - Wyscout v2 fragments for tag-driven event normalization
 - Narrow source-shaped summary/shot row fixtures derived from the local `soccerdata`
   and `ScraperFC` reference libraries

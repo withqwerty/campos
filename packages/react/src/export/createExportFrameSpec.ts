@@ -141,7 +141,7 @@ function normalizeChart(chart: ExportChartSpec): ExportChartSpec {
     if (
       formationProps.markerBadges != null &&
       typeof formationProps.markerBadges === "object" &&
-      Object.keys(formationProps.markerBadges as Record<string, unknown>).length > 0
+      Object.keys(formationProps.markerBadges).length > 0
     ) {
       throw new Error("Formation export does not support markerBadges in Phase 1");
     }

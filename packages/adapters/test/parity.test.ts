@@ -4,12 +4,8 @@ import type { StatsBombEvent, StatsBombMatchInfo } from "../src/statsbomb/parse"
 import { fromStatsBomb } from "../src/statsbomb/index.js";
 import { fromOpta } from "../src/opta/index.js";
 import { parseOptaSquads } from "../src/opta/parse-squads.js";
-import { fromWhoScored } from "../src/whoscored/index.js";
-import type { WhoScoredMatchCentreTeam } from "../src/whoscored/index.js";
 import argVsFra from "./fixtures/statsbomb/raw-extra-time-argentina-vs-france.json";
-import optaLineupFixture from "./opta/fixtures/lineup-event-sample.json";
-import optaSquadsFixture from "./opta/fixtures/squads-sample.json";
-import whoscoredFixture from "./whoscored/fixtures/matchcentre-sample.json";
+import { homeLineupEvent, squadsFile } from "./opta/statsperform-lineups";
 
 /**
  * Cross-provider parity test using the 2022 World Cup Final (Argentina vs France).
@@ -123,121 +119,87 @@ describe("cross-provider parity", () => {
 });
 
 /**
- * Cross-provider parity for the formation adapters.
+ * Structural invariants for the Opta formation adapter: 11 players, valid
+ * mplsoccer keys, fully populated positionCode/playerId/number, and no color
+ * fields (colors are a consumer/renderer responsibility, not an adapter one).
  *
- * The two fixtures are different matches (Opta = Liverpool vs Bournemouth,
- * WhoScored = Liverpool vs Tottenham) so we cannot diff player-for-player.
- * Instead, we assert that both adapters independently produce structurally
- * equivalent canonical `FormationTeamData`: 11 players, valid mplsoccer keys,
- * fully populated positionCode/playerId/number, and no color fields (colors
- * are a consumer/renderer responsibility, not an adapter one).
+ * Uses the public Stats Perform (kloppy test data) Hamburger SV vs Sandhausen
+ * typeId 34 lineup event and squads, shared via ./opta/statsperform-lineups.
  */
-const whoscoredHome = whoscoredFixture.home as unknown as WhoScoredMatchCentreTeam;
 
-describe("formation adapter parity", () => {
-  it("both adapters emit exactly 11 players with slots 1-11", () => {
-    const optaResult = fromOpta.formations(optaLineupFixture.home, {
-      squads: parseOptaSquads(optaSquadsFixture),
+describe("Opta formation adapter invariants", () => {
+  it("emits exactly 11 players with slots 1-11", () => {
+    const optaResult = fromOpta.formations(homeLineupEvent, {
+      squads: parseOptaSquads(squadsFile),
     });
-    const wsResult = fromWhoScored.formations(whoscoredHome);
 
     expect(optaResult.players).toHaveLength(11);
-    expect(wsResult.players).toHaveLength(11);
 
     const optaSlots = optaResult.players
       .map((p) => p.slot)
       .filter((s): s is number => typeof s === "number")
       .sort((a, b) => a - b);
-    const wsSlots = wsResult.players
-      .map((p) => p.slot)
-      .filter((s): s is number => typeof s === "number")
-      .sort((a, b) => a - b);
     expect(optaSlots).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
-    expect(wsSlots).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
   });
 
-  it("both adapters emit valid mplsoccer formation keys", () => {
-    const optaResult = fromOpta.formations(optaLineupFixture.home, {
-      squads: parseOptaSquads(optaSquadsFixture),
+  it("emits valid mplsoccer formation keys", () => {
+    const optaResult = fromOpta.formations(homeLineupEvent, {
+      squads: parseOptaSquads(squadsFile),
     });
-    const wsResult = fromWhoScored.formations(whoscoredHome);
 
     // mplsoccer convention: non-hyphenated lowercase alphanumeric (e.g. "433", "4231", "352d")
     expect(optaResult.formation).toMatch(/^[a-z0-9]+$/);
-    expect(wsResult.formation).toMatch(/^[a-z0-9]+$/);
   });
 
-  it("both adapters populate positionCode for every starter", () => {
-    const optaResult = fromOpta.formations(optaLineupFixture.home, {
-      squads: parseOptaSquads(optaSquadsFixture),
+  it("populates positionCode for every starter", () => {
+    const optaResult = fromOpta.formations(homeLineupEvent, {
+      squads: parseOptaSquads(squadsFile),
     });
-    const wsResult = fromWhoScored.formations(whoscoredHome);
 
     expect(
       optaResult.players.every(
         (p) => typeof p.positionCode === "string" && p.positionCode.length > 0,
       ),
     ).toBe(true);
-    expect(
-      wsResult.players.every(
-        (p) => typeof p.positionCode === "string" && p.positionCode.length > 0,
-      ),
-    ).toBe(true);
   });
 
-  it("both adapters populate playerId for every starter (as string)", () => {
-    const optaResult = fromOpta.formations(optaLineupFixture.home, {
-      squads: parseOptaSquads(optaSquadsFixture),
+  it("populates playerId for every starter (as string)", () => {
+    const optaResult = fromOpta.formations(homeLineupEvent, {
+      squads: parseOptaSquads(squadsFile),
     });
-    const wsResult = fromWhoScored.formations(whoscoredHome);
 
     expect(
       optaResult.players.every(
         (p) => typeof p.playerId === "string" && p.playerId.length > 0,
       ),
     ).toBe(true);
-    expect(
-      wsResult.players.every(
-        (p) => typeof p.playerId === "string" && p.playerId.length > 0,
-      ),
-    ).toBe(true);
   });
 
-  it("both adapters populate number for every starter", () => {
-    const optaResult = fromOpta.formations(optaLineupFixture.home, {
-      squads: parseOptaSquads(optaSquadsFixture),
+  it("populates number for every starter", () => {
+    const optaResult = fromOpta.formations(homeLineupEvent, {
+      squads: parseOptaSquads(squadsFile),
     });
-    const wsResult = fromWhoScored.formations(whoscoredHome);
 
     expect(
       optaResult.players.every(
         (p) => typeof p.number === "number" && !Number.isNaN(p.number),
       ),
     ).toBe(true);
-    expect(
-      wsResult.players.every(
-        (p) => typeof p.number === "number" && !Number.isNaN(p.number),
-      ),
-    ).toBe(true);
   });
 
-  it("neither adapter emits teamColor (consumer responsibility)", () => {
-    const optaResult = fromOpta.formations(optaLineupFixture.home, {
-      squads: parseOptaSquads(optaSquadsFixture),
+  it("does not emit teamColor (consumer responsibility)", () => {
+    const optaResult = fromOpta.formations(homeLineupEvent, {
+      squads: parseOptaSquads(squadsFile),
     });
-    const wsResult = fromWhoScored.formations(whoscoredHome);
 
     expect(optaResult.teamColor).toBeUndefined();
-    expect(wsResult.teamColor).toBeUndefined();
   });
 
-  it("neither adapter emits per-player color (consumer responsibility)", () => {
-    const optaResult = fromOpta.formations(optaLineupFixture.home, {
-      squads: parseOptaSquads(optaSquadsFixture),
+  it("does not emit per-player color (consumer responsibility)", () => {
+    const optaResult = fromOpta.formations(homeLineupEvent, {
+      squads: parseOptaSquads(squadsFile),
     });
-    const wsResult = fromWhoScored.formations(whoscoredHome);
 
     expect(optaResult.players.every((p) => p.color === undefined)).toBe(true);
-    expect(wsResult.players.every((p) => p.color === undefined)).toBe(true);
   });
 });

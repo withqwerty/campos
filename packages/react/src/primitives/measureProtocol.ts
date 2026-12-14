@@ -78,7 +78,7 @@ export function lookupCellSize(node: ReactNode): CellSizeFn | undefined {
       return undefined;
     }
     if (typeof t === "object" && "type" in t) {
-      t = (t as { type: unknown }).type;
+      t = t.type;
       continue;
     }
     return undefined;

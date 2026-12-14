@@ -74,7 +74,7 @@ const invalidScale: SharedPitchScale = {
   sizeDomain: [0, 1, 2],
 };
 
-void [
+export const checked = [
   labelProps,
   validProps,
   invalidCrop,

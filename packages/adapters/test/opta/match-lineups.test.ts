@@ -4,24 +4,32 @@ import { fromOpta } from "../../src/opta/index.js";
 import { parseOptaSquads } from "../../src/opta/parse-squads.js";
 import type { RawOptaLineupPair } from "../../src/opta/index.js";
 
-import lineupFixture from "./fixtures/lineup-event-sample.json";
-import squadsFixture from "./fixtures/squads-sample.json";
+import {
+  AWAY_TEAM_ID,
+  AWAY_TEAM_NAME,
+  HOME_TEAM_ID,
+  HOME_TEAM_NAME,
+  MATCH_ID,
+  lineupPair as lineups,
+  squadsFile,
+} from "./statsperform-lineups";
 
-const squads = parseOptaSquads(squadsFixture);
-const lineups = lineupFixture as unknown as RawOptaLineupPair;
+// Public Stats Perform (kloppy test data) Hamburger SV vs Sandhausen lineup
+// events and squads; see ./statsperform-lineups.ts.
+const squads = parseOptaSquads(squadsFile);
 
 describe("fromOpta.matchLineups", () => {
   it("decodes paired lineup events into home and away team sheets", () => {
     const result = fromOpta.matchLineups(lineups, {
       squads,
-      matchId: "zhs8gg1hvcuqvhkk2itb54pg",
+      matchId: MATCH_ID,
     });
 
-    expect(result.matchId).toBe("zhs8gg1hvcuqvhkk2itb54pg");
-    expect(result.home?.teamId).toBe("c8h9bw1l82s06h77xxrelzhur");
-    expect(result.away?.teamId).toBe("1pse9ta7a45pi2w2grjim70ge");
-    expect(result.home?.formation).toBe("4231");
-    expect(result.away?.formation).toBe("4141");
+    expect(result.matchId).toBe(MATCH_ID);
+    expect(result.home?.teamId).toBe(HOME_TEAM_ID);
+    expect(result.away?.teamId).toBe(AWAY_TEAM_ID);
+    expect(result.home?.formation).toBe("433");
+    expect(result.away?.formation).toBe("451");
   });
 
   it("splits both teams into starters and bench", () => {
@@ -37,17 +45,18 @@ describe("fromOpta.matchLineups", () => {
     const result = fromOpta.matchLineups(lineups, { squads });
     const captain = result.home?.starters.find((player) => player.captain);
 
-    expect(result.home?.teamLabel).toBe("Liverpool FC");
-    expect(result.home?.captainPlayerId).toBe("dxze3b3fsfl814bjcs7q6wcet");
-    expect(captain?.playerId).toBe("dxze3b3fsfl814bjcs7q6wcet");
-    expect(captain?.label).toBe("V. van Dijk");
+    expect(result.home?.teamLabel).toBe(HOME_TEAM_NAME);
+    expect(result.away?.teamLabel).toBe(AWAY_TEAM_NAME);
+    expect(result.home?.captainPlayerId).toBe("do9g7p0jtcfngmvq1uzy2tqdx");
+    expect(captain?.playerId).toBe("do9g7p0jtcfngmvq1uzy2tqdx");
+    expect(captain?.label).toBe("S. Schonlau");
   });
 
   it("maps starter slot and position code but does not invent coordinates", () => {
     const result = fromOpta.matchLineups(lineups, { squads });
     const goalkeeper = result.home?.starters.find((player) => player.slot === 1);
 
-    expect(goalkeeper?.playerId).toBe("53d0pvr7ylvfhp6p749iniqc5");
+    expect(goalkeeper?.playerId).toBe("8b60vtt1stnmt2uoj0f4lh49h");
     expect(goalkeeper?.positionCode).toBe("GK");
     expect(goalkeeper?.x).toBeUndefined();
     expect(goalkeeper?.y).toBeUndefined();
@@ -57,9 +66,9 @@ describe("fromOpta.matchLineups", () => {
     const result = fromOpta.matchLineups(lineups, { squads });
     const firstBench = result.home?.bench[0];
 
-    expect(firstBench?.playerId).toBe("20o2dr1mdk18xhxmkujzgak89");
-    expect(firstBench?.label).toBe("G. Mamardashvili");
-    expect(firstBench?.number).toBe(25);
+    expect(firstBench?.playerId).toBe("3xq9irm7o2mp3zdlw4qt5plka");
+    expect(firstBench?.label).toBe("T. Doyle");
+    expect(firstBench?.number).toBe(8);
     expect(firstBench?.starter).toBe(false);
     expect(firstBench?.slot).toBeUndefined();
   });

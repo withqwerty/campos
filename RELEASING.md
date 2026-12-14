@@ -8,13 +8,13 @@ Audience: anyone cutting a release, including future-you.
 
 Five packages currently publish to npm under the `@withqwerty` scope:
 
-| Package                       | Role                                                         |
-| ----------------------------- | ------------------------------------------------------------ |
-| `@withqwerty/campos-schema`   | Canonical TypeScript types generated from JSON schemas       |
-| `@withqwerty/campos-adapters` | Provider normalization (Opta, StatsBomb, WhoScored, Wyscout) |
-| `@withqwerty/campos-stadia`   | React pitch primitives                                       |
-| `@withqwerty/campos-react`    | React SVG chart components, compute logic, and main entry    |
-| `@withqwerty/campos-static`   | Node-side SVG/PNG export for the stable export contract      |
+| Package                       | Role                                                      |
+| ----------------------------- | --------------------------------------------------------- |
+| `@withqwerty/campos-schema`   | Canonical TypeScript types generated from JSON schemas    |
+| `@withqwerty/campos-adapters` | Provider normalization (Opta, StatsBomb, Wyscout)         |
+| `@withqwerty/campos-stadia`   | React pitch primitives                                    |
+| `@withqwerty/campos-react`    | React SVG chart components, compute logic, and main entry |
+| `@withqwerty/campos-static`   | Node-side SVG/PNG export for the stable export contract   |
 
 The docs/demo site is not part of this package release workflow. It should live
 in a separate site repo and consume published package versions or packed

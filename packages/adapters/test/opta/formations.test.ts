@@ -3,39 +3,44 @@ import { describe, expect, it } from "vitest";
 import { fromOpta } from "../../src/opta/index.js";
 import { parseOptaSquads } from "../../src/opta/parse-squads.js";
 
-import lineupFixture from "./fixtures/lineup-event-sample.json";
-import squadsFixture from "./fixtures/squads-sample.json";
+import {
+  AWAY_TEAM_NAME,
+  HOME_TEAM_ID,
+  HOME_TEAM_NAME,
+  awayLineupEvent,
+  homeLineupEvent,
+  squadsFile,
+} from "./statsperform-lineups";
 
-// Real Alisson Becker player ID from the Liverpool vs Bournemouth fixture
-// (2025-08-15). Extracted from /Volumes/WQ/projects/www/src/data/opta/squads.json.
-const ALISSON_ID = "53d0pvr7ylvfhp6p749iniqc5";
-// Virgil van Dijk (Liverpool captain) from the same fixture.
-const VAN_DIJK_ID = "dxze3b3fsfl814bjcs7q6wcet";
+// Public Stats Perform (kloppy test data) Hamburger SV vs Sandhausen lineup
+// events and squads; see ./statsperform-lineups.ts.
+const GOALKEEPER_ID = "8b60vtt1stnmt2uoj0f4lh49h"; // Daniel Heuer Fernandes, shirt 1
+const CAPTAIN_ID = "do9g7p0jtcfngmvq1uzy2tqdx"; // S. Schonlau, home captain
 
 describe("parseOptaSquads", () => {
   it("returns an index keyed by player ID", () => {
-    const index = parseOptaSquads(squadsFixture);
-    expect(index.get(ALISSON_ID)).toBeDefined();
-    expect(index.get(VAN_DIJK_ID)).toBeDefined();
+    const index = parseOptaSquads(squadsFile);
+    expect(index.get(GOALKEEPER_ID)).toBeDefined();
+    expect(index.get(CAPTAIN_ID)).toBeDefined();
   });
 
   it("includes matchName as the primary label", () => {
-    const index = parseOptaSquads(squadsFixture);
-    const alisson = index.get(ALISSON_ID);
-    expect(alisson?.label).toBe("Alisson Becker");
+    const index = parseOptaSquads(squadsFile);
+    const goalkeeper = index.get(GOALKEEPER_ID);
+    expect(goalkeeper?.label).toBe("Daniel Heuer Fernandes");
   });
 
   it("includes shirt number", () => {
-    const index = parseOptaSquads(squadsFixture);
-    const alisson = index.get(ALISSON_ID);
-    expect(alisson?.number).toBe(1);
+    const index = parseOptaSquads(squadsFile);
+    const goalkeeper = index.get(GOALKEEPER_ID);
+    expect(goalkeeper?.number).toBe(1);
   });
 
   it("includes team context", () => {
-    const index = parseOptaSquads(squadsFixture);
-    const alisson = index.get(ALISSON_ID);
-    expect(alisson?.teamId).toBe("c8h9bw1l82s06h77xxrelzhur");
-    expect(alisson?.teamName).toBe("Liverpool FC");
+    const index = parseOptaSquads(squadsFile);
+    const goalkeeper = index.get(GOALKEEPER_ID);
+    expect(goalkeeper?.teamId).toBe(HOME_TEAM_ID);
+    expect(goalkeeper?.teamName).toBe(HOME_TEAM_NAME);
   });
 
   it("skips non-player entries (coaches, staff)", () => {
@@ -83,41 +88,41 @@ describe("parseOptaSquads", () => {
 });
 
 describe("fromOpta.formations", () => {
-  const squads = parseOptaSquads(squadsFixture);
+  const squads = parseOptaSquads(squadsFile);
 
-  it("decodes a real Opta typeId 34 lineup event", () => {
-    const result = fromOpta.formations(lineupFixture.home, { squads });
-    // Liverpool's formation in the fixture match is Opta ID 8 → "4231".
-    expect(result.formation).toBe("4231");
+  it("decodes an Opta typeId 34 lineup event", () => {
+    const result = fromOpta.formations(homeLineupEvent, { squads });
+    // The home side's formation in the fixture match is Opta ID 4 → "433".
+    expect(result.formation).toBe("433");
     expect(result.players).toHaveLength(11);
   });
 
   it("assigns each starter an explicit slot 1-11", () => {
-    const result = fromOpta.formations(lineupFixture.home, { squads });
+    const result = fromOpta.formations(homeLineupEvent, { squads });
     const slots = result.players.map((p) => p.slot).sort((a, b) => (a ?? 0) - (b ?? 0));
     expect(slots).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
   });
 
   it("populates positionCode from the mplsoccer table", () => {
-    const result = fromOpta.formations(lineupFixture.home, { squads });
+    const result = fromOpta.formations(homeLineupEvent, { squads });
     expect(result.players.find((p) => p.slot === 1)?.positionCode).toBe("GK");
   });
 
   it("populates label from the squad index", () => {
-    const result = fromOpta.formations(lineupFixture.home, { squads });
+    const result = fromOpta.formations(homeLineupEvent, { squads });
     const withLabels = result.players.filter((p) => p.label != null).length;
     expect(withLabels).toBe(11);
   });
 
   it("populates jersey numbers from qualifier 59", () => {
-    const result = fromOpta.formations(lineupFixture.home, { squads });
+    const result = fromOpta.formations(homeLineupEvent, { squads });
     expect(result.players.every((p) => typeof p.number === "number")).toBe(true);
-    // Slot 1 is Alisson, jersey 1.
+    // Slot 1 is the goalkeeper, jersey 1.
     expect(result.players.find((p) => p.slot === 1)?.number).toBe(1);
   });
 
   it("populates playerId for every starter", () => {
-    const result = fromOpta.formations(lineupFixture.home, { squads });
+    const result = fromOpta.formations(homeLineupEvent, { squads });
     expect(
       result.players.every(
         (p) => typeof p.playerId === "string" && p.playerId.length > 0,
@@ -126,33 +131,33 @@ describe("fromOpta.formations", () => {
   });
 
   it("marks exactly one captain from qualifier 194", () => {
-    const result = fromOpta.formations(lineupFixture.home, { squads });
+    const result = fromOpta.formations(homeLineupEvent, { squads });
     const captains = result.players.filter((p) => p.captain === true);
     expect(captains).toHaveLength(1);
-    // Van Dijk is Liverpool's captain in the fixture.
-    expect(captains[0]?.playerId).toBe(VAN_DIJK_ID);
+    // Schonlau is the home captain in the fixture.
+    expect(captains[0]?.playerId).toBe(CAPTAIN_ID);
   });
 
   it("throws on missing qualifier 130", () => {
     const broken = {
-      ...lineupFixture.home,
-      qualifier: lineupFixture.home.qualifier.filter((q) => q.qualifierId !== 130),
+      ...homeLineupEvent,
+      qualifier: homeLineupEvent.qualifier.filter((q) => q.qualifierId !== 130),
     };
     expect(() => fromOpta.formations(broken, { squads })).toThrow(/qualifier 130/);
   });
 
   it("throws on missing qualifier 30", () => {
     const broken = {
-      ...lineupFixture.home,
-      qualifier: lineupFixture.home.qualifier.filter((q) => q.qualifierId !== 30),
+      ...homeLineupEvent,
+      qualifier: homeLineupEvent.qualifier.filter((q) => q.qualifierId !== 30),
     };
     expect(() => fromOpta.formations(broken, { squads })).toThrow(/qualifier 30/);
   });
 
   it("throws on unknown Opta formation ID", () => {
     const broken = {
-      ...lineupFixture.home,
-      qualifier: lineupFixture.home.qualifier.map((q) =>
+      ...homeLineupEvent,
+      qualifier: homeLineupEvent.qualifier.map((q) =>
         q.qualifierId === 130 ? { ...q, value: "999" } : q,
       ),
     };
@@ -163,7 +168,7 @@ describe("fromOpta.formations", () => {
 
   it("returns label: undefined for players not in the squad index", () => {
     const emptySquads = new Map();
-    const result = fromOpta.formations(lineupFixture.home, {
+    const result = fromOpta.formations(homeLineupEvent, {
       squads: emptySquads,
     });
     // Does NOT throw, and still has slot + positionCode + playerId.
@@ -174,23 +179,23 @@ describe("fromOpta.formations", () => {
   });
 
   it("populates teamLabel from the squad context when available", () => {
-    const result = fromOpta.formations(lineupFixture.home, { squads });
-    expect(result.teamLabel).toBe("Liverpool FC");
+    const result = fromOpta.formations(homeLineupEvent, { squads });
+    expect(result.teamLabel).toBe(HOME_TEAM_NAME);
   });
 
   it("leaves teamLabel undefined when no lineup player is in the squad index", () => {
     const emptySquads = new Map();
-    const result = fromOpta.formations(lineupFixture.home, {
+    const result = fromOpta.formations(homeLineupEvent, {
       squads: emptySquads,
     });
     expect(result.teamLabel).toBeUndefined();
   });
 
-  it("decodes the away lineup event (Bournemouth 4141)", () => {
-    const result = fromOpta.formations(lineupFixture.away, { squads });
-    // Bournemouth's formation in the fixture match is Opta ID 7 → "4141".
-    expect(result.formation).toBe("4141");
+  it("decodes the away lineup event (Sandhausen 451)", () => {
+    const result = fromOpta.formations(awayLineupEvent, { squads });
+    // The away side's formation in the fixture match is Opta ID 5 → "451".
+    expect(result.formation).toBe("451");
     expect(result.players).toHaveLength(11);
-    expect(result.teamLabel).toBe("AFC Bournemouth");
+    expect(result.teamLabel).toBe(AWAY_TEAM_NAME);
   });
 });

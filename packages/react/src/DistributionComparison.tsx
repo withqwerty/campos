@@ -251,8 +251,7 @@ function DistributionComparisonSvg({
   transparentBackground: boolean;
   hoverMode: "plot" | "markers-only";
   onPlotHover?:
-    | ((rowId: string, event: React.MouseEvent<SVGRectElement>) => void)
-    | undefined;
+    ((rowId: string, event: React.MouseEvent<SVGRectElement>) => void) | undefined;
   onPlotLeave?: ((rowId: string) => void) | undefined;
   onMarkerEnter?:
     | ((
@@ -616,7 +615,7 @@ export function DistributionComparison({
             markerId: series.id,
           });
           if (tooltip === "cursor" && event && "clientX" in event) {
-            cursorShow(event as React.MouseEvent, renderCursorContent(rowsContent));
+            cursorShow(event, renderCursorContent(rowsContent));
           }
         }}
         onMarkerLeave={(rowId, seriesId) => {

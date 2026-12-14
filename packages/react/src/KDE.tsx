@@ -30,12 +30,7 @@ import {
 } from "./primitives/index.js";
 
 export type KDEColorScale =
-  | "magma"
-  | "viridis"
-  | "inferno"
-  | "blues"
-  | "greens"
-  | "custom";
+  "magma" | "viridis" | "inferno" | "blues" | "greens" | "custom";
 
 export type KDEAreaStyleContext = {
   model: KDEModel;

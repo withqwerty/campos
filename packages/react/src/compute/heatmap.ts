@@ -45,12 +45,7 @@ export type HeatmapCell = {
 };
 
 export type HeatmapColorScale =
-  | "magma"
-  | "viridis"
-  | "inferno"
-  | "blues"
-  | "greens"
-  | "custom";
+  "magma" | "viridis" | "inferno" | "blues" | "greens" | "custom";
 
 /**
  * How scale-bar domain and tooltip values are expressed.

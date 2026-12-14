@@ -316,8 +316,7 @@ function Markers({
   inactiveFadeMultiplier: number;
   onHoverPoint: (
     point:
-      | (BumpChartPointModel & { team: string; teamLabel: string; color: string })
-      | null,
+      (BumpChartPointModel & { team: string; teamLabel: string; color: string }) | null,
   ) => void;
   theme: UITheme;
   style: BumpChartPointsStyle | undefined;

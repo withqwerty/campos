@@ -187,7 +187,7 @@ function makePass(
     passType: "ground",
     passResult: "complete",
     isAssist: false,
-    provider: "whoscored",
+    provider: "opta",
     providerEventId: partial.id,
   };
 }

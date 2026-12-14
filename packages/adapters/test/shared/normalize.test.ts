@@ -14,7 +14,7 @@ describe("validatePeriod", () => {
   it("throws with the provider name embedded in the message", () => {
     expect(() => validatePeriod(0, "opta")).toThrow(/opta/);
     expect(() => validatePeriod(6, "statsbomb")).toThrow(/statsbomb/);
-    expect(() => validatePeriod(-1, "whoscored")).toThrow(/whoscored/);
+    expect(() => validatePeriod(-1, "wyscout")).toThrow(/wyscout/);
   });
 
   it("throws on non-integer period values", () => {

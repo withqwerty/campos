@@ -1,8 +1,7 @@
 import type { UITheme } from "./theme.js";
 
 export type ThemePalette =
-  | readonly string[]
-  | ((theme: UITheme) => readonly string[] | undefined);
+  readonly string[] | ((theme: UITheme) => readonly string[] | undefined);
 
 export function resolveThemePalette(
   palette: ThemePalette | undefined,

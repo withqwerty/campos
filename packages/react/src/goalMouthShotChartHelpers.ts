@@ -84,12 +84,12 @@ export function createGoalMouthPsxgMarkers({
 }
 
 // ---------------------------------------------------------------------------
-// Outcome-coloured preset (Opta editorial style)
+// Outcome-coloured preset (editorial style)
 // ---------------------------------------------------------------------------
 
 /**
- * Per-outcome fill palette used by the "save vs goal" editorial preset
- * (e.g. Opta Analyst / The Analyst goal-mouth charts). Keys are a narrow
+ * Per-outcome fill palette used by the "save vs goal" editorial preset.
+ * Keys are a narrow
  * subset of {@link ShotEvent.outcome} values that matter when rendering
  * on-target placement; consumers may override any or all of them.
  */
@@ -177,8 +177,7 @@ export function goalMouthOutcomeColor(
 }
 
 /**
- * Marker preset for the "save vs goal" editorial goal-mouth style popularised
- * by Opta Analyst / The Analyst: outcome encodes fill colour, xGOT encodes
+ * Marker preset for the "save vs goal" editorial goal-mouth style: outcome encodes fill colour, xGOT encodes
  * marker radius, all markers are circles with low fill opacity so overlapping
  * shots blend softly.
  *
