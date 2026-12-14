@@ -15,7 +15,6 @@ export { fromStatsBomb } from "./statsbomb/index.js";
 export { fromStatsPerform } from "./statsperform/index.js";
 export { fromSportec } from "./sportec/index.js";
 export { fromUnderstat } from "./understat/index.js";
-export { fromWhoScored } from "./whoscored/index.js";
 export { fromWyscout } from "./wyscout/index.js";
 export type { FbrefScheduleRow } from "./fbref/index.js";
 export type {
@@ -105,13 +104,6 @@ export type {
   SportecTeamPlayer,
 } from "./sportec/index.js";
 export type { UnderstatScheduleRow, UnderstatShotRow } from "./understat/index.js";
-export type {
-  WhoScoredEvent,
-  WhoScoredMatchData,
-  WhoScoredMatchInfo,
-  WhoScoredMatchCentreData,
-  WhoScoredMatchCentreTeam,
-} from "./whoscored/index.js";
 export type {
   FromWyscoutMatchLineupsOptions,
   WyscoutEvent,

@@ -48,7 +48,7 @@ export interface BaseEvent {
    */
   y: number | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or whoscored.
+   * Source provider identifier such as opta, statsbomb, or wyscout.
    */
   provider: string;
   /**
@@ -114,7 +114,7 @@ export interface CardEvent {
    */
   cardType: "yellow" | "red" | "second-yellow";
   /**
-   * Source provider identifier such as opta, statsbomb, or whoscored.
+   * Source provider identifier such as opta, statsbomb, or wyscout.
    */
   provider: string;
   /**
@@ -184,7 +184,7 @@ export interface CarryEvent {
    */
   endY: number | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or whoscored.
+   * Source provider identifier such as opta, statsbomb, or wyscout.
    */
   provider: string;
   /**
@@ -246,7 +246,7 @@ export interface ClearanceEvent {
    */
   y: number | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or whoscored.
+   * Source provider identifier such as opta, statsbomb, or wyscout.
    */
   provider: string;
   /**
@@ -326,7 +326,7 @@ export interface DuelEvent {
    */
   duelOutcome: "won" | "lost";
   /**
-   * Source provider identifier such as opta, statsbomb, or whoscored.
+   * Source provider identifier such as opta, statsbomb, or wyscout.
    */
   provider: string;
   /**
@@ -388,7 +388,7 @@ export interface FoulCommittedEvent {
    */
   y: number | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or whoscored.
+   * Source provider identifier such as opta, statsbomb, or wyscout.
    */
   provider: string;
   /**
@@ -469,7 +469,7 @@ export interface GoalkeeperEvent {
    */
   actionType: "save" | "claim" | "punch" | "keeper-pick-up";
   /**
-   * Source provider identifier such as opta, statsbomb, or whoscored.
+   * Source provider identifier such as opta, statsbomb, or wyscout.
    */
   provider: string;
   /**
@@ -531,7 +531,7 @@ export interface InterceptionEvent {
    */
   y: number | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or whoscored.
+   * Source provider identifier such as opta, statsbomb, or wyscout.
    */
   provider: string;
   /**
@@ -912,7 +912,7 @@ export interface PassEvent {
   passResult: "complete" | "incomplete" | "offside" | "out" | null;
   isAssist: boolean;
   /**
-   * Source provider identifier such as opta, statsbomb, or whoscored.
+   * Source provider identifier such as opta, statsbomb, or wyscout.
    */
   provider: string;
   /**
@@ -1027,7 +1027,7 @@ export interface PressureEvent {
    */
   counterpress: boolean | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or whoscored.
+   * Source provider identifier such as opta, statsbomb, or wyscout.
    */
   provider: string;
   /**
@@ -1089,7 +1089,7 @@ export interface RecoveryEvent {
    */
   y: number | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or whoscored.
+   * Source provider identifier such as opta, statsbomb, or wyscout.
    */
   provider: string;
   /**
@@ -1214,16 +1214,9 @@ export interface ShotEvent {
   isOwnGoal: boolean;
   isPenalty: boolean;
   context:
-    | "regular-play"
-    | "fast-break"
-    | "set-piece"
-    | "from-corner"
-    | "direct-free-kick"
-    | "penalty"
-    | "other"
-    | null;
+    "regular-play" | "fast-break" | "set-piece" | "from-corner" | "direct-free-kick" | "penalty" | "other" | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or whoscored.
+   * Source provider identifier such as opta, statsbomb, or wyscout.
    */
   provider: string;
   /**
@@ -1313,16 +1306,9 @@ export interface Shot {
   isOwnGoal: boolean;
   isPenalty: boolean;
   context:
-    | "regular-play"
-    | "fast-break"
-    | "set-piece"
-    | "from-corner"
-    | "direct-free-kick"
-    | "penalty"
-    | "other"
-    | null;
+    "regular-play" | "fast-break" | "set-piece" | "from-corner" | "direct-free-kick" | "penalty" | "other" | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or whoscored.
+   * Source provider identifier such as opta, statsbomb, or wyscout.
    */
   provider: string;
   /**
@@ -1400,7 +1386,7 @@ export interface SubstitutionEvent {
    */
   playerInName: string | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or whoscored.
+   * Source provider identifier such as opta, statsbomb, or wyscout.
    */
   provider: string;
   /**
@@ -1466,7 +1452,7 @@ export interface TackleEvent {
    */
   tackleOutcome: "won" | "lost";
   /**
-   * Source provider identifier such as opta, statsbomb, or whoscored.
+   * Source provider identifier such as opta, statsbomb, or wyscout.
    */
   provider: string;
   /**
@@ -1532,7 +1518,7 @@ export interface TakeOnEvent {
    */
   takeOnResult: "complete" | "incomplete";
   /**
-   * Source provider identifier such as opta, statsbomb, or whoscored.
+   * Source provider identifier such as opta, statsbomb, or wyscout.
    */
   provider: string;
   /**

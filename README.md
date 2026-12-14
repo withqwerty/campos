@@ -47,7 +47,7 @@ Committed adapter fixtures are anchored to raw Opta event objects.
 For local-only reference material, see the gitignored `local/reference/` folder. It contains:
 
 - a raw Opta `match-events` sample copied from the `withqwerty` repo
-- Opta and WhoScored event reference docs used during adapter implementation
+- Opta event reference docs used during adapter implementation
 
 ## Status
 

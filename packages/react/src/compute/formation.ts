@@ -195,7 +195,7 @@ export function layoutSingleTeam(
   const slots: RenderedFormationSlot[] = positions.map((pos) => {
     const player = bySlot.get(pos.slot);
     // Prefer explicit per-player (x, y) overrides from adapters that supply
-    // exact coordinates (e.g. WhoScored's formationPositions). Fall back to
+    // exact coordinates. Fall back to
     // the mplsoccer table when the override is absent.
     const baseX = player?.x ?? pos.x;
     const baseY = player?.y ?? pos.y;
@@ -306,11 +306,7 @@ function layoutTeamInHalf(
  * - `"name"`: force the player's display label; falls back to position code
  */
 export type FormationLabelStrategy =
-  | "auto"
-  | "positionCode"
-  | "jerseyNumber"
-  | "initials"
-  | "name";
+  "auto" | "positionCode" | "jerseyNumber" | "initials" | "name";
 
 /**
  * Resolved label text for a single formation slot.

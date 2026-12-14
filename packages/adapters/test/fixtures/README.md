@@ -3,8 +3,6 @@ These fixtures are intended to be real provider fragments, not invented payloads
 - `opta/raw-shots-man-utd-vs-spurs.json`: focused Opta shot sample used by the existing shot adapter tests.
 - `opta/raw-goal-everton-vs-watford.json`: single-goal Opta fragment for focused outcome coverage.
 - `opta/raw-match-events-sample.json`: compact mixed Opta event sample for current shot/pass event-stream tests.
-- `opta/whoscored-match-centre-data.json`: compact WhoScored-compatible wrapper fixture for current parser coverage.
-- `opta/whoscored-sporting-v-arsenal.json`: full direct WhoScored match-centre export from local sample data, useful for richer Opta-derived parser and mixed-event coverage.
 - `statsbomb/raw-shots-bayer-leverkusen-vs-werder-bremen.json`: real StatsBomb open-data shot fixture from match `3895302`.
 - `statsbomb/raw-match-events-sample.json`: compact real mixed-event StatsBomb fixture from the same match, curated to cover pass and shot mappings plus future raw kinds like carry, duel, interception, foul, goalkeeper, clearance, and substitution.
 - `statsbomb/raw-match-lineups-barcelona-vs-alaves.json`: compact real StatsBomb open-data lineup fixture from match `15946`, keeping selected match-day squad entries plus `Starting XI`, `Tactical Shift`, and `Substitution` events for `matchLineups()` coverage.
