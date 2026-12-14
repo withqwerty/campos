@@ -1,5 +1,12 @@
 # @withqwerty/campos-static
 
+## 0.1.0-beta.7
+
+### Patch Changes
+
+- Updated dependencies [44ec019]
+  - @withqwerty/campos-react@0.1.0-beta.7
+
 ## 0.1.0-beta.6
 
 ### Minor Changes
