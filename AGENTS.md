@@ -11,7 +11,7 @@ Workspace layout:
 ```
 packages/
   schema/    # @withqwerty/campos-schema    — canonical football types
-  adapters/  # @withqwerty/campos-adapters  — provider normalisation (Opta, StatsBomb, etc.)
+  adapters/  # @withqwerty/campos-adapters  — provider normalisation (StatsBomb, Wyscout, etc.)
   stadia/    # @withqwerty/campos-stadia    — pitch and goal primitives
   react/     # @withqwerty/campos-react     — React chart components + internal compute layer
   static/    # @withqwerty/campos-static    — Node-side SVG/PNG export
@@ -84,6 +84,6 @@ Campos is currently in beta. Published packages are tagged `beta` at `0.1.0-beta
 Scoped, imperative commits:
 
 - `feat(react): add xG scale computation`
-- `fix(adapters): handle missing Opta qualifiers`
+- `fix(adapters): handle missing StatsBomb fields`
 - `docs: clarify attacking-direction contract`
 - `chore(schema): regenerate types`

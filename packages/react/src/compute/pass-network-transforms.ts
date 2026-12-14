@@ -89,7 +89,7 @@ export type InferRecipientsOptions = {
  * same-team pass's passer as the inferred recipient. This matches the
  * "next-on-ball touch" heuristic used by most open-source pass-network
  * implementations when the source data lacks an explicit recipient field
- * (e.g. Opta data without the `INVOLVED_PLAYER` qualifier).
+ * (e.g. feeds that omit the pass recipient).
  *
  * Rules:
  * - Passes with a non-null recipient are left untouched.

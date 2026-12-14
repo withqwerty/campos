@@ -24,7 +24,7 @@ const baseShots: Shot[] = [
     isOwnGoal: false,
     isPenalty: false,
     context: "regular-play",
-    provider: "opta",
+    provider: "statsbomb",
     providerEventId: "75",
   },
   {
@@ -46,7 +46,7 @@ const baseShots: Shot[] = [
     isOwnGoal: false,
     isPenalty: false,
     context: "regular-play",
-    provider: "opta",
+    provider: "statsbomb",
     providerEventId: "203",
   },
   {
@@ -68,18 +68,18 @@ const baseShots: Shot[] = [
     isOwnGoal: false,
     isPenalty: false,
     context: "from-corner",
-    provider: "opta",
+    provider: "statsbomb",
     providerEventId: "138",
   },
 ];
 
-describe("computeShotMap — opta preset (default)", () => {
-  it("uses opta encoding: size=xG, filled goals, hollow non-goals, all circles", () => {
+describe("computeShotMap — hollow preset (default)", () => {
+  it("uses hollow encoding: size=xG, filled goals, hollow non-goals, all circles", () => {
     const model = computeShotMap({ shots: baseShots });
 
     expect(model.meta).toMatchObject({
       component: "ShotMap",
-      preset: "opta",
+      preset: "hollow",
       empty: false,
       hasXg: true,
     });
@@ -88,10 +88,10 @@ describe("computeShotMap — opta preset (default)", () => {
       { label: "Goals", value: "1" },
       { label: "xG", value: "0.61" },
     ]);
-    // Opta shows size scale, not color bar
+    // Hollow preset shows size scale, not color bar
     expect(model.sizeScale?.label).toBe("xG");
     expect(model.scaleBar).toBeNull();
-    // All shapes are circles in opta preset
+    // All shapes are circles in hollow preset
     expect(model.plot.markers.every((m) => m.shapeKey === "circle")).toBe(true);
     // Goals are filled, non-goals are hollow
     const goal = model.plot.markers.find((m) => m.outlineKey === "goal")!;
@@ -173,7 +173,7 @@ describe("computeShotMap — opta preset (default)", () => {
       { ...(baseShots[0] as Shot), id: "mid", xg: 0.25 },
       { ...(baseShots[0] as Shot), id: "high", xg: 1 },
     ];
-    const model = computeShotMap({ shots: scaledShots, preset: "opta" });
+    const model = computeShotMap({ shots: scaledShots, preset: "hollow" });
     const low = model.plot.markers.find((marker) => marker.shotId === "low")!;
     const mid = model.plot.markers.find((marker) => marker.shotId === "mid")!;
     const high = model.plot.markers.find((marker) => marker.shotId === "high")!;
@@ -387,8 +387,8 @@ describe("computeShotMap — statsbomb preset", () => {
 });
 
 describe("computeShotMap — fixed zero-config encodings", () => {
-  it("keeps the Opta preset on outline-focused circles", () => {
-    const model = computeShotMap({ shots: baseShots, preset: "opta" });
+  it("keeps the hollow preset on outline-focused circles", () => {
+    const model = computeShotMap({ shots: baseShots, preset: "hollow" });
 
     expect(model.scaleBar).toBeNull();
     expect(model.plot.markers.every((m) => m.shapeKey === "circle")).toBe(true);

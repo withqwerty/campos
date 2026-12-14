@@ -159,7 +159,7 @@
         "required": [
           "side",
           "playerId",
-          "optaId",
+          "crosswalkPlayerId",
           "shirtNumber",
           "x",
           "y",
@@ -177,7 +177,7 @@
           "playerId": {
             "type": "string"
           },
-          "optaId": {
+          "crosswalkPlayerId": {
             "type": ["string", "null"]
           },
           "shirtNumber": {
@@ -231,7 +231,7 @@
         "required": [
           "side",
           "playerId",
-          "optaId",
+          "crosswalkPlayerId",
           "shirtNumber",
           "x",
           "y",
@@ -249,7 +249,7 @@
           "playerId": {
             "type": "string"
           },
-          "optaId": {
+          "crosswalkPlayerId": {
             "type": ["string", "null"]
           },
           "shirtNumber": {
@@ -303,7 +303,7 @@
         "required": [
           "side",
           "receiverPlayerId",
-          "receiverOptaId",
+          "receiverCrosswalkPlayerId",
           "receiverShirtNumber",
           "x",
           "y",
@@ -322,7 +322,7 @@
           "receiverPlayerId": {
             "type": "string"
           },
-          "receiverOptaId": {
+          "receiverCrosswalkPlayerId": {
             "type": ["string", "null"]
           },
           "receiverShirtNumber": {

@@ -21,8 +21,6 @@ export type {
   PressureEvent,
   Shot,
   MatchContext,
-  OptaEventSurface,
-  OptaPossessionWindow,
   PhysicalWindow,
   SequenceMomentSnapshot,
   TeamShapeSnapshot,
@@ -134,7 +132,6 @@ export {
   allFormationKeys,
   getFormationPositions,
   getFormationSlot,
-  getMplSlotForOptaSlot,
 } from "./formation.js";
 export type {
   FormationKey,
@@ -142,5 +139,3 @@ export type {
   FormationTeamData,
   FormationPositionEntry,
 } from "./formation.js";
-
-export { optaFormationIdToKey, OPTA_FORMATION_ID_MAP } from "./formation-opta-ids.js";

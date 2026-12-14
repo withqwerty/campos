@@ -15,10 +15,7 @@ application after provider normalisation, rather than directly emitted by a
 provider adapter. `PlayerSurfaceSnapshot` is one of these: it bundles lineups,
 average event-touch positions, inferred passing-network geometry, and
 evidence-backed role tags while keeping tactical interpretation in the consuming
-app. `OptaEventSurface` and `OptaPossessionWindow` are another example: they
-package enriched Opta/MA36 event context, provider context tags, and provider
-possession windows with source counts and event-value context, without
-classifying tactical phases.
+app.
 
 ## Common Commands
 

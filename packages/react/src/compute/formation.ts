@@ -8,7 +8,6 @@ import {
   allFormationKeys,
   getFormationPositions,
   getFormationSlot,
-  getMplSlotForOptaSlot,
   isValidFormationKey,
   parseFormationKey,
 } from "@withqwerty/campos-schema";
@@ -17,7 +16,6 @@ export {
   allFormationKeys,
   getFormationPositions,
   getFormationSlot,
-  getMplSlotForOptaSlot,
   isValidFormationKey,
   parseFormationKey,
 };

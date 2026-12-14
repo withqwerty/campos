@@ -1,10 +1,10 @@
 import type { XGTimelineProps } from "./XGTimeline.js";
 import { defineChartRecipe, defineChartRecipes } from "./chartRecipes.js";
 
-/** Named xG-timeline presets for Understat-style and editorial match views. */
+/** Named xG-timeline presets for score-strip and editorial match views. */
 export const xgTimelineRecipes = defineChartRecipes({
-  understat: defineChartRecipe<XGTimelineProps, "understat">({
-    name: "understat",
+  scoreStrip: defineChartRecipe<XGTimelineProps, "scoreStrip">({
+    name: "scoreStrip",
     description:
       "Ascending match-page xG timeline with the running score strip turned on.",
     props: {

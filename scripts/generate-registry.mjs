@@ -430,15 +430,8 @@ function buildChartJson(chart, matrix) {
 }
 
 const TITLE_CASE_MAP = {
-  opta: "Opta",
   statsbomb: "StatsBomb",
   wyscout: "Wyscout",
-  understat: "Understat",
-  fbref: "FBref",
-  sofascore: "Sofascore",
-  statsperform: "Stats Perform",
-  impect: "Impect",
-  sportec: "Sportec",
 };
 
 function buildAdapterJson(adapter, matrix) {
@@ -446,7 +439,7 @@ function buildAdapterJson(adapter, matrix) {
   let tier = "unknown";
   let notes = "";
 
-  if (["Opta", "StatsBomb", "Wyscout"].includes(matrixKey)) {
+  if (["StatsBomb", "Wyscout"].includes(matrixKey)) {
     tier = "main";
   } else if (matrix.adapters.narrow[matrixKey]) {
     tier = "narrow";

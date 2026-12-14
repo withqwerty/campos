@@ -87,7 +87,7 @@ const shots: Shot[] = [
     isOwnGoal: false,
     isPenalty: false,
     context: "regular-play",
-    provider: "opta",
+    provider: "statsbomb",
     providerEventId: "shot-1",
   },
 ];
@@ -114,7 +114,7 @@ const passes: ComputePassMapInput["passes"] = [
     passResult: "complete",
     passType: "ground",
     isAssist: false,
-    provider: "opta",
+    provider: "statsbomb",
     providerEventId: "pass-1",
     sourceMeta: {},
   },

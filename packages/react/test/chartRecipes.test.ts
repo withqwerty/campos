@@ -7,7 +7,7 @@ import {
 } from "../src/chartRecipes";
 
 type ExampleProps = {
-  preset?: "opta" | "statsbomb";
+  preset?: "hollow" | "statsbomb";
   showLegend?: boolean;
   framePadding?: number;
 };

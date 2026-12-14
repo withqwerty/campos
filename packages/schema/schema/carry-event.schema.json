@@ -94,7 +94,7 @@
     },
     "provider": {
       "type": "string",
-      "description": "Source provider identifier such as opta, statsbomb, or wyscout."
+      "description": "Source provider identifier such as statsbomb or wyscout."
     },
     "providerEventId": {
       "type": "string",

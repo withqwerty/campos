@@ -316,7 +316,6 @@ export {
   allFormationKeys,
   getFormationPositions,
   getFormationSlot,
-  getMplSlotForOptaSlot,
   layoutSingleTeam,
   layoutDualTeam,
   applyOrientationAndCrop,
@@ -339,8 +338,6 @@ export type {
   FormationLabelStrategy,
   DeriveLabelInput,
 } from "./formation.js";
-
-export { optaFormationIdToKey, OPTA_FORMATION_ID_MAP } from "./formation-opta-ids.js";
 
 export { resolvePercentileSurfaceModel } from "./percentile-surface.js";
 export type {

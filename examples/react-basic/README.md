@@ -3,14 +3,14 @@
 Minimal Campos flow:
 
 ```tsx
-import { fromOpta } from "@withqwerty/campos-adapters";
+import { fromStatsBomb } from "@withqwerty/campos-adapters";
 import { ShotMap } from "@withqwerty/campos-react";
 
-const shots = fromOpta.shots(rawEvents, matchContext);
+const shots = fromStatsBomb.shots(rawEvents, matchInfo);
 
 export function Example() {
   return <ShotMap shots={shots} />;
 }
 ```
 
-Use this pattern when wiring raw Opta event data into the default React primitive.
+Use this pattern when wiring raw StatsBomb event data into the default React primitive.

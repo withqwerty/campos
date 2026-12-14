@@ -27,7 +27,7 @@ export type SecondSpectrumPhysicalWindowOptions = {
 };
 
 export type SecondSpectrumPhysicalSummaryRow = {
-  optaId: string | number;
+  crosswalkPlayerId: string | number;
   player?: string | null;
   playerName?: string | null;
   side?: "home" | "away" | null;
@@ -122,9 +122,9 @@ export function physicalSummaryWindow(
   const label = options.label ?? "full match";
   return physicalWindow(
     {
-      rowId: `${row.optaId}:${label.replace(/\s+/g, "-")}`,
+      rowId: `${row.crosswalkPlayerId}:${label.replace(/\s+/g, "-")}`,
       subjectKind: "player",
-      subjectId: row.optaId,
+      subjectId: row.crosswalkPlayerId,
       subjectName: row.playerName ?? row.player ?? null,
       side: row.side ?? row.teamSide ?? null,
       phase: options.phase ?? "all",

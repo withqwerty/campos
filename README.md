@@ -12,7 +12,7 @@ responses on fresh publishes.
 The current public package story is:
 
 - `@withqwerty/campos-react` — primary runtime package for chart components and chart-level React APIs
-- `@withqwerty/campos-adapters` — provider normalization such as `fromOpta.shots()` and `fromStatsBomb.events()`
+- `@withqwerty/campos-adapters` — provider normalization such as `fromStatsBomb.shots()` and `fromWyscout.events()`
 - `@withqwerty/campos-schema` — canonical football types and schema helpers
 - `@withqwerty/campos-stadia` — pitch and goal primitives for football surfaces
 - `@withqwerty/campos-static` — server-side SVG/PNG export for Campos charts
@@ -39,15 +39,6 @@ pnpm typecheck
 pnpm test
 pnpm build
 ```
-
-## Raw Fixture Source
-
-Committed adapter fixtures are anchored to raw Opta event objects.
-
-For local-only reference material, see the gitignored `local/reference/` folder. It contains:
-
-- a raw Opta `match-events` sample copied from the `withqwerty` repo
-- Opta event reference docs used during adapter implementation
 
 ## Status
 

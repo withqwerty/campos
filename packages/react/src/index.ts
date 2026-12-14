@@ -437,7 +437,7 @@ export type {
   XGTimelineMarkersStyle,
   XGTimelineProps,
 } from "./XGTimeline.js";
-/** Named xG-timeline presets for Understat-style and editorial match views. */
+/** Named xG-timeline presets for score-strip and editorial match views. */
 export { xgTimelineRecipes } from "./xgTimelineRecipes.js";
 export type { XGTimelineRecipe } from "./xgTimelineRecipes.js";
 export { CellLabel, SmallMultiples } from "./SmallMultiples.js";
@@ -507,7 +507,6 @@ export {
   deriveInitials,
   getFormationPositions,
   getFormationSlot,
-  getMplSlotForOptaSlot,
   inferRecipientsFromNextPass,
   interpolateStops,
   isValidFormationKey,
@@ -515,8 +514,6 @@ export {
   layoutDualTeam,
   layoutSingleTeam,
   niceTicks,
-  OPTA_FORMATION_ID_MAP,
-  optaFormationIdToKey,
   parseFormationKey,
   resolveColorStops,
 } from "./compute/index.js";

@@ -81,11 +81,11 @@
     },
     "counterpress": {
       "type": ["boolean", "null"],
-      "description": "True when the pressure was applied within 5 seconds of losing possession (StatsBomb's counterpress definition). False for regular open-play pressures. Null when the source provider does not classify counterpress (for example Opta). Note: pressure coordinates are in the PRESSING team's attacker-perspective frame, so `teamId` always identifies the pressing team — consumers rendering from the in-possession team's perspective must flip axes."
+      "description": "True when the pressure was applied within 5 seconds of losing possession (StatsBomb's counterpress definition). False for regular open-play pressures. Null when the source provider does not classify counterpress (for example some event feeds). Note: pressure coordinates are in the PRESSING team's attacker-perspective frame, so `teamId` always identifies the pressing team — consumers rendering from the in-possession team's perspective must flip axes."
     },
     "provider": {
       "type": "string",
-      "description": "Source provider identifier such as opta, statsbomb, or wyscout."
+      "description": "Source provider identifier such as statsbomb or wyscout."
     },
     "providerEventId": {
       "type": "string",

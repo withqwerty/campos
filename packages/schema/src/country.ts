@@ -72,7 +72,7 @@ for (const [alias, code] of Object.entries(ALIASES)) {
  *
  * Matching is case-insensitive. Handles official FIFA names, common English
  * variations, and known provider-specific spellings (e.g. "Korea Republic"
- * from StatsBomb, "Côte d'Ivoire" from Opta).
+ * from StatsBomb, "Côte d'Ivoire" from other providers).
  *
  * @param name - Country name from any reasonable source.
  * @returns FIFA code, or `undefined` if no match is found.

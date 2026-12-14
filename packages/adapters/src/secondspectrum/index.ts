@@ -80,7 +80,7 @@ export type SecondSpectrumTeamShapePolygonInput = {
 export type SecondSpectrumTeamShapeMovementInput = {
   side: "home" | "away";
   playerId?: string | number | null;
-  optaId?: string | number | null;
+  crosswalkPlayerId?: string | number | null;
   shirtNumber?: string | number | null;
   start: readonly [number, number];
   end: readonly [number, number];
@@ -93,7 +93,7 @@ export type SecondSpectrumTeamShapeMovementInput = {
 export type SecondSpectrumTeamShapeFacingHintInput = {
   side: "home" | "away";
   playerId?: string | number | null;
-  optaId?: string | number | null;
+  crosswalkPlayerId?: string | number | null;
   shirtNumber?: string | number | null;
   start: readonly [number, number];
   end: readonly [number, number];
@@ -106,7 +106,7 @@ export type SecondSpectrumTeamShapeFacingHintInput = {
 export type SecondSpectrumTeamShapeCandidateLaneInput = {
   side: "home" | "away";
   receiverPlayerId?: string | number | null;
-  receiverOptaId?: string | number | null;
+  receiverCrosswalkPlayerId?: string | number | null;
   receiverShirtNumber?: string | number | null;
   start: readonly [number, number];
   end: readonly [number, number];
@@ -270,11 +270,11 @@ export function teamShapeSnapshot(
         side: movement.side,
         playerId: stableOverlaySubjectId(
           movement.playerId,
-          movement.optaId,
+          movement.crosswalkPlayerId,
           movement.side,
           "movement",
         ),
-        optaId: nullableString(movement.optaId),
+        crosswalkPlayerId: nullableString(movement.crosswalkPlayerId),
         shirtNumber: numericShirt(movement.shirtNumber),
         x: start.x,
         y: start.y,
@@ -293,11 +293,11 @@ export function teamShapeSnapshot(
         side: hint.side,
         playerId: stableOverlaySubjectId(
           hint.playerId,
-          hint.optaId,
+          hint.crosswalkPlayerId,
           hint.side,
           "facing hint",
         ),
-        optaId: nullableString(hint.optaId),
+        crosswalkPlayerId: nullableString(hint.crosswalkPlayerId),
         shirtNumber: numericShirt(hint.shirtNumber),
         x: start.x,
         y: start.y,
@@ -316,11 +316,11 @@ export function teamShapeSnapshot(
         side: lane.side,
         receiverPlayerId: stableOverlaySubjectId(
           lane.receiverPlayerId,
-          lane.receiverOptaId,
+          lane.receiverCrosswalkPlayerId,
           lane.side,
           "candidate lane receiver",
         ),
-        receiverOptaId: nullableString(lane.receiverOptaId),
+        receiverCrosswalkPlayerId: nullableString(lane.receiverCrosswalkPlayerId),
         receiverShirtNumber: numericShirt(lane.receiverShirtNumber),
         x: start.x,
         y: start.y,

@@ -3,12 +3,12 @@ import { defineChartRecipe, defineChartRecipes } from "./chartRecipes.js";
 
 /** Named shot-map presets for editorial defaults and compact comparison tiles. */
 export const shotMapRecipes = defineChartRecipes({
-  opta: defineChartRecipe<ShotMapProps, "opta">({
-    name: "opta",
+  hollow: defineChartRecipe<ShotMapProps, "hollow">({
+    name: "hollow",
     description:
-      "Outcome-coloured Opta-style shot map with xG-driven marker size and all-circle markers.",
+      "Outcome-coloured shot map with filled goals, hollow non-goals, xG-driven marker size and all-circle markers.",
     props: {
-      preset: "opta",
+      preset: "hollow",
     },
   }),
   statsbomb: defineChartRecipe<ShotMapProps, "statsbomb">({

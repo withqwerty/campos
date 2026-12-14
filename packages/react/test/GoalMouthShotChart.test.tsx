@@ -26,7 +26,7 @@ const shots: readonly ShotEvent[] = [
     isOwnGoal: false,
     isPenalty: false,
     context: "regular-play",
-    provider: "opta",
+    provider: "statsbomb",
     providerEventId: "1",
     goalMouthY: 24,
     goalMouthZ: 42,

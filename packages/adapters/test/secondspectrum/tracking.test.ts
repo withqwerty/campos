@@ -31,7 +31,7 @@ describe("Second Spectrum adapter", () => {
         homePlayers: [
           {
             playerId: "ssi-home-1",
-            optaId: 11,
+            crosswalkPlayerId: 11,
             number: 9,
             xyz: [10.5, -17, 0],
             speed: 6.4,
@@ -60,7 +60,7 @@ describe("Second Spectrum adapter", () => {
     expect(frame.players[0]).toMatchObject({
       side: "home",
       playerId: "ssi-home-1",
-      optaId: "11",
+      crosswalkPlayerId: "11",
       shirtNumber: 9,
       x: 60,
       y: 25,
@@ -68,7 +68,7 @@ describe("Second Spectrum adapter", () => {
     });
     expect(frame.players[1]).toMatchObject({
       side: "away",
-      optaId: null,
+      crosswalkPlayerId: null,
       shirtNumber: 4,
       x: 30,
       y: 75,
@@ -173,7 +173,7 @@ describe("Second Spectrum adapter", () => {
     const [window] = fromSecondSpectrum.physicalSummaryWindows(
       [
         {
-          optaId: 81780,
+          crosswalkPlayerId: 81780,
           player: "Mohamed Salah",
           teamSide: "home",
           minutes: "90+",
@@ -287,7 +287,7 @@ describe("Second Spectrum adapter", () => {
         videoTimeSeconds: 5412,
         eventIds: [1001, "1002"],
         trackingFrameId: "match-1:second-spectrum:frame:10000",
-        evidence: ["Opta event 1001", "Second Spectrum frame 10000"],
+        evidence: ["Event 1001", "Second Spectrum frame 10000"],
         caveat: "Nearest-frame sync; not body orientation evidence.",
       },
       { matchId: "match-1" },
@@ -332,7 +332,7 @@ describe("Second Spectrum adapter", () => {
           {
             side: "home",
             playerId: "ssi-home-1",
-            optaId: 11,
+            crosswalkPlayerId: 11,
             shirtNumber: "9",
             start: [0, 0],
             end: [6.3, 0],
@@ -344,7 +344,7 @@ describe("Second Spectrum adapter", () => {
           {
             side: "home",
             playerId: "ssi-home-1",
-            optaId: 11,
+            crosswalkPlayerId: 11,
             shirtNumber: 9,
             start: [0, 0],
             end: [3.15, 0],
@@ -355,7 +355,7 @@ describe("Second Spectrum adapter", () => {
         candidateLanes: [
           {
             side: "home",
-            receiverOptaId: 11,
+            receiverCrosswalkPlayerId: 11,
             receiverShirtNumber: 9,
             start: [0, 0],
             end: [21, 0],
@@ -395,7 +395,7 @@ describe("Second Spectrum adapter", () => {
     expect(shape.movements[0]).toMatchObject({
       side: "home",
       playerId: "ssi-home-1",
-      optaId: "11",
+      crosswalkPlayerId: "11",
       shirtNumber: 9,
       x: 50,
       y: 50,
@@ -407,7 +407,7 @@ describe("Second Spectrum adapter", () => {
     expect(shape.facingHints[0]).toMatchObject({
       side: "home",
       playerId: "ssi-home-1",
-      optaId: "11",
+      crosswalkPlayerId: "11",
       shirtNumber: 9,
       x: 50,
       y: 50,
@@ -419,7 +419,7 @@ describe("Second Spectrum adapter", () => {
     expect(shape.candidateLanes[0]).toMatchObject({
       side: "home",
       receiverPlayerId: "11",
-      receiverOptaId: "11",
+      receiverCrosswalkPlayerId: "11",
       receiverShirtNumber: 9,
       x: 50,
       y: 50,

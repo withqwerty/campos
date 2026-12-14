@@ -28,7 +28,7 @@ function makeShot(overrides: Partial<Shot> = {}): Shot {
     isOwnGoal: false,
     isPenalty: false,
     context: "regular-play",
-    provider: "opta",
+    provider: "statsbomb",
     providerEventId: "e1",
     ...overrides,
   };

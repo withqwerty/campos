@@ -61,7 +61,7 @@ const PRESSURE_TYPE_ID = 17;
 /**
  * StatsBomb adapter — converts raw StatsBomb events into canonical Campos events.
  *
- * Unlike Opta, StatsBomb coordinates are absolute (always attacking left-to-right),
+ * StatsBomb coordinates are absolute (always attacking left-to-right),
  * so no MatchContext with period directions is needed. A simpler StatsBombMatchInfo
  * provides matchId and team identification.
  */

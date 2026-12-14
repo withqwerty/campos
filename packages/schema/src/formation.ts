@@ -49,7 +49,6 @@ export type FormationPositionEntry = {
   readonly code: string;
   readonly x: number;
   readonly y: number;
-  readonly opta?: number;
   readonly statsbomb?: readonly number[];
   readonly wyscout?: string;
 };
@@ -118,17 +117,4 @@ export function getFormationSlot(
   }
 
   return found;
-}
-
-export function getMplSlotForOptaSlot(
-  key: FormationKey,
-  optaSlot: number,
-): number | null {
-  if (!isValidFormationKey(key)) {
-    return null;
-  }
-
-  const positions = getFormationPositions(key);
-  const found = positions.find((position) => position.opta === optaSlot);
-  return found?.slot ?? null;
 }
