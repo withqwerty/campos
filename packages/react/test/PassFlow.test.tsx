@@ -34,7 +34,7 @@ function makePass(overrides: Partial<PassEvent> = {}): PassEvent {
     isAssist: false,
     provider: "statsbomb",
     providerEventId: `prov-${idCounter}`,
-  } as PassEvent;
+  };
   return { ...base, ...overrides };
 }
 

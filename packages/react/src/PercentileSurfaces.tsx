@@ -28,10 +28,7 @@ export type PercentileTrackStyleContext = {
 export type PercentileFillStyleContext = PercentileTrackStyleContext;
 
 export type PercentileTextRole =
-  | "metricLabel"
-  | "percentileLabel"
-  | "sampleLabel"
-  | "valueLabel";
+  "metricLabel" | "percentileLabel" | "sampleLabel" | "valueLabel";
 
 export type PercentileTextStyleContext = {
   metricId: string;
@@ -384,7 +381,7 @@ function PercentileBarSvg({
 function resolvePercentileBarProps(props: PercentileBarProps): PercentileBarProps {
   if (!props.recipe) return props;
   const base = mergeChartRecipeProps<PercentileBarProps>(props.recipe);
-  return { ...base, ...props } as PercentileBarProps;
+  return { ...base, ...props };
 }
 
 export function PercentileBar(props: PercentileBarProps) {
@@ -627,10 +624,7 @@ function BarContent(props: BarContentProps) {
             }
             {...(resolveStyleValue(leadingBadge?.stroke, leadingBadgeCtx) != null
               ? {
-                  stroke: resolveStyleValue(
-                    leadingBadge?.stroke,
-                    leadingBadgeCtx,
-                  ) as string,
+                  stroke: resolveStyleValue(leadingBadge?.stroke, leadingBadgeCtx),
                 }
               : {})}
             {...(resolveStyleValue(leadingBadge?.strokeWidth, leadingBadgeCtx) != null
@@ -638,7 +632,7 @@ function BarContent(props: BarContentProps) {
                   strokeWidth: resolveStyleValue(
                     leadingBadge?.strokeWidth,
                     leadingBadgeCtx,
-                  ) as number,
+                  ),
                 }
               : {})}
           />
@@ -760,7 +754,7 @@ export function PercentilePill(props: PercentilePillProps) {
   const resolved: PercentilePillProps = useMemo(() => {
     if (!props.recipe) return props;
     const base = mergeChartRecipeProps<PercentilePillProps>(props.recipe);
-    return { ...base, ...props } as PercentilePillProps;
+    return { ...base, ...props };
   }, [props]);
 
   const {
@@ -818,18 +812,12 @@ export function PercentilePill(props: PercentilePillProps) {
     ...metricLabelCtx,
     role: "percentileLabel",
   };
-  const valueLabelCtx: PercentileTextStyleContext = {
-    ...metricLabelCtx,
-    role: "valueLabel",
-  };
 
   const metricLabelFontSize = resolveStyleValue(text?.fontSize, metricLabelCtx) ?? 9;
   const percentileLabelFontSize =
     resolveStyleValue(text?.fontSize, percentileLabelCtx) ?? 10;
-  // valueLabelCtx is kept resolvable for consumers that want a distinct
-  // fill per role via callbacks, but the pill concatenates percentile +
-  // value into a single run so the value inherits the percentile fill.
-  void valueLabelCtx;
+  // The pill has no valueLabel context: it concatenates percentile + value
+  // into a single run, so the value inherits the percentile fill.
 
   // Pick label text colours by contrast: each text slot may sit over the
   // fill (high percentile) or the track (low percentile), so resolve each

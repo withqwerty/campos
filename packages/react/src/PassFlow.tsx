@@ -202,7 +202,6 @@ function resolveHalo(
   // contrastCandidates is unused here — the halo always uses haloColors —
   // but kept in the signature to match the arrow-color resolver shape and
   // ease future refactors.
-  void contrastCandidates;
   return { color: colorFn, width: obj.width ?? 2.5 };
 }
 

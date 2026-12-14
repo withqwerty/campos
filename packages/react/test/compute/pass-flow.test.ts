@@ -45,7 +45,7 @@ function makePass(overrides: Partial<PassEvent> = {}): PassEvent {
     isAssist: false,
     provider: "statsbomb",
     providerEventId: `prov-${idCounter}`,
-  } as PassEvent;
+  };
   return { ...base, ...overrides };
 }
 
@@ -850,7 +850,7 @@ describe("computePassFlow — baseline regression snapshot", () => {
         isAssist: false,
         provider: "statsbomb",
         providerEventId: `p${id}`,
-      } as PassEvent;
+      };
     }
     const passes = [
       p(1, 55, 25, 80, 25),

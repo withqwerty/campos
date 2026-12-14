@@ -327,7 +327,6 @@ function ReferenceArcs({
   theme: UITheme;
   style: PizzaChartGuidesStyle | undefined;
 }) {
-  void theme; // available for future theme-aware defaults
   return (
     <g data-testid="pizza-reference-arcs">
       {sets.map((set) => (

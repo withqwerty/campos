@@ -20,14 +20,8 @@ When a Wyscout adapter is introduced, keep fixture files match-scoped and preser
     "originalMatchesFile": "matches_England.json",
     "originalMatchId": 2500040,
   },
-  "match": {
-    /* raw Wyscout match object */
-  },
-  "events": [
-    {
-      /* raw Wyscout event object */
-    },
-  ],
+  "match": {/* raw Wyscout match object */},
+  "events": [{/* raw Wyscout event object */}],
 }
 ```
 

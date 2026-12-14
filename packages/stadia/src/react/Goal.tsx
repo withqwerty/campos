@@ -17,8 +17,7 @@ import { GoalFrame } from "./GoalFrame.js";
  * or annotations should extend beyond the bare goal frame.
  */
 export type GoalPadding =
-  | number
-  | { top: number; right: number; bottom: number; left: number };
+  number | { top: number; right: number; bottom: number; left: number };
 
 const GOAL_PROJECT_BAR_THICKNESS = GOAL.depth * 0.033;
 const GOAL_PROJECT_GROUND_EXTENSION = GOAL.width * 0.35;

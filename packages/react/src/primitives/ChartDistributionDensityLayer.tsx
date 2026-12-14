@@ -52,8 +52,7 @@ export type DistributionLinesStyle<TRow = unknown> = {
 export type DistributionMarkersStyle<TRow = unknown> = {
   show?: StyleValue<boolean, DistributionMarkerStyleContext<TRow>> | undefined;
   mode?:
-    | StyleValue<DistributionMarkerMode, DistributionMarkerStyleContext<TRow>>
-    | undefined;
+    StyleValue<DistributionMarkerMode, DistributionMarkerStyleContext<TRow>> | undefined;
   anchor?:
     | StyleValue<DistributionMarkerAnchor, DistributionMarkerStyleContext<TRow>>
     | undefined;

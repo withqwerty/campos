@@ -90,9 +90,9 @@ type ExportSerializableValue<T> =
   T extends StyleValue<infer TValue, unknown> ? Exclude<TValue, undefined> : never;
 
 type ExportConstantStyleProps<T> = {
-  [K in keyof T as ExportSerializableValue<T[K]> extends never
-    ? never
-    : K]?: ExportSerializableValue<T[K]>;
+  [
+    K in keyof T as ExportSerializableValue<T[K]> extends never ? never : K
+  ]?: ExportSerializableValue<T[K]>;
 };
 
 type ExportFormationTeamSpec = Omit<FormationTeamSpec, "substitutes">;

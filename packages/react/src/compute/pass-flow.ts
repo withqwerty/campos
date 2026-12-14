@@ -16,16 +16,10 @@ export { InvalidEdgesError } from "./edges.js";
 export type PassFlowValueMode = "count" | "share" | "relative-frequency";
 
 export type PassFlowColorScale =
-  | "sequential-blues"
-  | "sequential-reds"
-  | "diverging-rdbu"
-  | "custom";
+  "sequential-blues" | "sequential-reds" | "diverging-rdbu" | "custom";
 
 export type PassFlowArrowLengthMode =
-  | "equal"
-  | "scaled-by-count"
-  | "scaled-by-resultant"
-  | "scaled-by-distance";
+  "equal" | "scaled-by-count" | "scaled-by-resultant" | "scaled-by-distance";
 
 export type PassFlowCompletionFilter = "complete" | "incomplete" | "all";
 

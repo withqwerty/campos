@@ -37,20 +37,11 @@ import { resolveStyleValue, type StyleValue } from "./styleValue.js";
 // ---------------------------------------------------------------------------
 
 export type PassSonarColorBy =
-  | "completion"
-  | "distance"
-  | "frequency"
-  | "metric"
-  | "none";
+  "completion" | "distance" | "frequency" | "metric" | "none";
 
 /** Named sequential ramp for `colorBy: "distance"`. */
 export type PassSonarDistanceScale =
-  | "viridis"
-  | "magma"
-  | "inferno"
-  | "blues"
-  | "greens"
-  | "reds";
+  "viridis" | "magma" | "inferno" | "blues" | "greens" | "reds";
 
 /** Named sequential ramp for `colorBy: "frequency"`. Same set as distance. */
 export type PassSonarFrequencyScale = PassSonarDistanceScale;

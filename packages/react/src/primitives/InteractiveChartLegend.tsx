@@ -73,12 +73,9 @@ export function nextInteractiveLegendValue(
   const activeKeys = keys.filter((k) => normalized[k]);
   const isSoloActive = activeKeys.length === 1 && activeKeys[0] === clickedKey;
   if (isSoloActive) {
-    return Object.fromEntries(keys.map((k) => [k, true])) as Record<string, boolean>;
+    return Object.fromEntries(keys.map((k) => [k, true]));
   }
-  return Object.fromEntries(keys.map((k) => [k, k === clickedKey])) as Record<
-    string,
-    boolean
-  >;
+  return Object.fromEntries(keys.map((k) => [k, k === clickedKey]));
 }
 
 /**

@@ -79,7 +79,7 @@ const invalidPizzaCenterImage: ExportPizzaChartProps = {
   },
 };
 
-void [
+export const checked = [
   validShotMap,
   validPassMap,
   validFormation,
