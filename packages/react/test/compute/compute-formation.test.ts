@@ -1,15 +1,10 @@
 import { describe, expect, it } from "vitest";
 import formationPositions from "../../src/compute/formation-positions.json";
 import {
-  OPTA_FORMATION_ID_MAP,
-  optaFormationIdToKey,
-} from "../../src/compute/formation-opta-ids";
-import {
   parseFormationKey,
   isValidFormationKey,
   getFormationPositions,
   getFormationSlot,
-  getMplSlotForOptaSlot,
   layoutSingleTeam,
   layoutDualTeam,
   deriveFormationLabel,
@@ -127,49 +122,6 @@ describe("formation-positions.json (generated)", () => {
   });
 });
 
-describe("OPTA_FORMATION_ID_MAP", () => {
-  it("has exactly 24 entries", () => {
-    expect(Object.keys(OPTA_FORMATION_ID_MAP).length).toBe(24);
-  });
-
-  it("maps known Opta formation IDs to mplsoccer keys", () => {
-    expect(OPTA_FORMATION_ID_MAP[2]).toBe("442");
-    expect(OPTA_FORMATION_ID_MAP[4]).toBe("433");
-    expect(OPTA_FORMATION_ID_MAP[8]).toBe("4231");
-    expect(OPTA_FORMATION_ID_MAP[10]).toBe("532");
-    expect(OPTA_FORMATION_ID_MAP[12]).toBe("352");
-    expect(OPTA_FORMATION_ID_MAP[13]).toBe("343");
-  });
-
-  it("every mapped key exists in the mplsoccer position table", () => {
-    const positions = formationPositions as Record<string, unknown>;
-    for (const [optaId, formationKey] of Object.entries(OPTA_FORMATION_ID_MAP)) {
-      expect(positions, `opta id ${optaId} → ${formationKey}`).toHaveProperty(
-        formationKey,
-      );
-    }
-  });
-});
-
-describe("optaFormationIdToKey", () => {
-  it("accepts numeric strings from Opta qualifier 130", () => {
-    expect(optaFormationIdToKey("8")).toBe("4231");
-    expect(optaFormationIdToKey("4")).toBe("433");
-  });
-
-  it("accepts numbers", () => {
-    expect(optaFormationIdToKey(8)).toBe("4231");
-  });
-
-  it("throws on unknown IDs with an explicit message", () => {
-    expect(() => optaFormationIdToKey(999)).toThrow(/unknown Opta formation ID: 999/);
-  });
-
-  it("throws on non-numeric strings", () => {
-    expect(() => optaFormationIdToKey("abc")).toThrow(/invalid Opta formation ID/);
-  });
-});
-
 describe("parseFormationKey", () => {
   it("accepts hyphenated strings", () => {
     expect(parseFormationKey("4-3-3")).toBe("433");
@@ -277,72 +229,6 @@ describe("getFormationPositions", () => {
     expect(() => {
       (positions as unknown as { x: number }[])[0]!.x = -1;
     }).toThrow();
-  });
-});
-
-describe("getMplSlotForOptaSlot", () => {
-  it("maps Opta 4-2-3-1 slot 4 to mplsoccer LDM (slot 7)", () => {
-    // Regression guard: kloppy's formation_mapping.py incorrectly labels
-    // Opta slot 4 as RCM in 4-2-3-1. mplsoccer (and real match data from
-    // Liverpool 2025-08-15) confirm it is LDM — the left holding midfielder.
-    // Campos uses mplsoccer as the authoritative source.
-    const mplSlot = getMplSlotForOptaSlot("4231", 4);
-    expect(mplSlot).toBe(7);
-    const position = getFormationSlot("4231", mplSlot as number);
-    expect(position.code).toBe("LDM");
-  });
-
-  it("maps Opta 4-2-3-1 slot 8 to mplsoccer RDM (slot 6)", () => {
-    const mplSlot = getMplSlotForOptaSlot("4231", 8);
-    expect(mplSlot).toBe(6);
-    expect(getFormationSlot("4231", mplSlot as number).code).toBe("RDM");
-  });
-
-  it("maps Opta 4-4-2 slot 4 to mplsoccer RCM (slot 7)", () => {
-    // 4-4-2 and 4-2-3-1 use different conventions — Opta slot 4 flips
-    // between RCM and LDM depending on the formation. Verify 4-4-2
-    // stays put so we don't "fix" one and break the other.
-    const mplSlot = getMplSlotForOptaSlot("442", 4);
-    expect(mplSlot).toBe(7);
-    expect(getFormationSlot("442", mplSlot as number).code).toBe("RCM");
-  });
-
-  it("maps GK to slot 1 in every Opta-supported formation", () => {
-    // Every Opta formation has Opta slot 1 = mplsoccer slot 1 = GK.
-    // A breakage here would mean the generator regressed or mplsoccer
-    // changed its slot convention upstream.
-    const optaKeys = Array.from(new Set(Object.values(OPTA_FORMATION_ID_MAP)));
-    for (const key of optaKeys) {
-      const mplSlot = getMplSlotForOptaSlot(key, 1);
-      expect(mplSlot, `formation ${key}`).toBe(1);
-      expect(getFormationSlot(key, 1).code).toBe("GK");
-    }
-  });
-
-  it("returns null for an unknown formation key", () => {
-    expect(getMplSlotForOptaSlot("not-a-formation", 1)).toBeNull();
-  });
-
-  it("returns null when the Opta slot is out of range for that formation", () => {
-    // 4-2-3-1 has Opta slots 1-11; anything outside should return null.
-    expect(getMplSlotForOptaSlot("4231", 12)).toBeNull();
-    expect(getMplSlotForOptaSlot("4231", 0)).toBeNull();
-  });
-
-  it("covers all 24 Opta formations with a complete 1..11 mapping", () => {
-    // Every formation Opta can emit must round-trip 1..11 to distinct
-    // mplsoccer slots. Catches gaps if mplsoccer adds a formation but
-    // forgets to annotate every slot with `opta=N`.
-    const optaKeys = Array.from(new Set(Object.values(OPTA_FORMATION_ID_MAP)));
-    for (const key of optaKeys) {
-      const mplSlots = new Set<number>();
-      for (let optaSlot = 1; optaSlot <= 11; optaSlot += 1) {
-        const mplSlot = getMplSlotForOptaSlot(key, optaSlot);
-        expect(mplSlot, `formation ${key} opta slot ${optaSlot}`).not.toBeNull();
-        mplSlots.add(mplSlot as number);
-      }
-      expect(mplSlots.size, `formation ${key} unique mpl slots`).toBe(11);
-    }
   });
 });
 

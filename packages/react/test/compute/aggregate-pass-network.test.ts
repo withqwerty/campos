@@ -37,7 +37,7 @@ function makePass(
     passType: "ground",
     passResult: partial.passResult ?? "complete",
     isAssist: false,
-    provider: "opta",
+    provider: "statsbomb",
     providerEventId: partial.id,
   };
 }

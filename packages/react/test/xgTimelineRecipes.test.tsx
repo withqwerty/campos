@@ -27,7 +27,7 @@ const shots: Shot[] = [
     isOwnGoal: false,
     isPenalty: false,
     context: "regular-play",
-    provider: "opta",
+    provider: "statsbomb",
     providerEventId: "e1",
   },
   {
@@ -49,19 +49,19 @@ const shots: Shot[] = [
     isOwnGoal: false,
     isPenalty: false,
     context: "regular-play",
-    provider: "opta",
+    provider: "statsbomb",
     providerEventId: "e2",
   },
 ];
 
 describe("xgTimelineRecipes", () => {
-  it("understat recipe enables the running score strip", () => {
+  it("scoreStrip recipe enables the running score strip", () => {
     const { getByTestId } = render(
       <XGTimeline
         shots={shots}
         homeTeam="home"
         awayTeam="away"
-        {...mergeChartRecipeProps(xgTimelineRecipes.understat)}
+        {...mergeChartRecipeProps(xgTimelineRecipes.scoreStrip)}
       />,
     );
 

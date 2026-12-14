@@ -17,7 +17,7 @@
       "type": "string"
     },
     "periods": {
-      "description": "For non-attack-relative feeds (e.g. Opta F24), `homeAttacksToward` tells the adapter which way the home team attacked in each period so it can rotate coordinates into the canonical attacker frame. For attack-relative feeds the period directions are not consulted by the adapter.",
+      "description": "For non-attack-relative feeds (e.g. some raw event feeds), `homeAttacksToward` tells the adapter which way the home team attacked in each period so it can rotate coordinates into the canonical attacker frame. For attack-relative feeds the period directions are not consulted by the adapter.",
       "type": ["object", "null"],
       "required": ["firstHalf", "secondHalf"],
       "additionalProperties": false,
@@ -69,7 +69,7 @@
       }
     },
     "attackRelative": {
-      "description": "Set true for feeds where coordinates are already attack-relative (x=100 always toward the goal being attacked, for all teams in all periods). Opta expected-goals feeds use this encoding; standard Opta F24 match-event feeds do not.",
+      "description": "Set true for feeds where coordinates are already attack-relative (x=100 always toward the goal being attacked, for all teams in all periods). Some expected-goals feeds use this encoding; most raw match-event feeds do not.",
       "type": "boolean"
     },
     "pitchDimensions": {

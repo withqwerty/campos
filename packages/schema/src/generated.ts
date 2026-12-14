@@ -48,7 +48,7 @@ export interface BaseEvent {
    */
   y: number | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or wyscout.
+   * Source provider identifier such as statsbomb or wyscout.
    */
   provider: string;
   /**
@@ -114,7 +114,7 @@ export interface CardEvent {
    */
   cardType: "yellow" | "red" | "second-yellow";
   /**
-   * Source provider identifier such as opta, statsbomb, or wyscout.
+   * Source provider identifier such as statsbomb or wyscout.
    */
   provider: string;
   /**
@@ -184,7 +184,7 @@ export interface CarryEvent {
    */
   endY: number | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or wyscout.
+   * Source provider identifier such as statsbomb or wyscout.
    */
   provider: string;
   /**
@@ -246,7 +246,7 @@ export interface ClearanceEvent {
    */
   y: number | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or wyscout.
+   * Source provider identifier such as statsbomb or wyscout.
    */
   provider: string;
   /**
@@ -326,7 +326,7 @@ export interface DuelEvent {
    */
   duelOutcome: "won" | "lost";
   /**
-   * Source provider identifier such as opta, statsbomb, or wyscout.
+   * Source provider identifier such as statsbomb or wyscout.
    */
   provider: string;
   /**
@@ -388,7 +388,7 @@ export interface FoulCommittedEvent {
    */
   y: number | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or wyscout.
+   * Source provider identifier such as statsbomb or wyscout.
    */
   provider: string;
   /**
@@ -469,7 +469,7 @@ export interface GoalkeeperEvent {
    */
   actionType: "save" | "claim" | "punch" | "keeper-pick-up";
   /**
-   * Source provider identifier such as opta, statsbomb, or wyscout.
+   * Source provider identifier such as statsbomb or wyscout.
    */
   provider: string;
   /**
@@ -531,7 +531,7 @@ export interface InterceptionEvent {
    */
   y: number | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or wyscout.
+   * Source provider identifier such as statsbomb or wyscout.
    */
   provider: string;
   /**
@@ -554,7 +554,7 @@ export interface MatchContext {
   homeTeamId: string;
   awayTeamId: string;
   /**
-   * For non-attack-relative feeds (e.g. Opta F24), `homeAttacksToward` tells the adapter which way the home team attacked in each period so it can rotate coordinates into the canonical attacker frame. For attack-relative feeds the period directions are not consulted by the adapter.
+   * For non-attack-relative feeds (e.g. some raw event feeds), `homeAttacksToward` tells the adapter which way the home team attacked in each period so it can rotate coordinates into the canonical attacker frame. For attack-relative feeds the period directions are not consulted by the adapter.
    */
   periods?: {
     firstHalf: {
@@ -571,7 +571,7 @@ export interface MatchContext {
     };
   } | null;
   /**
-   * Set true for feeds where coordinates are already attack-relative (x=100 always toward the goal being attacked, for all teams in all periods). Opta expected-goals feeds use this encoding; standard Opta F24 match-event feeds do not.
+   * Set true for feeds where coordinates are already attack-relative (x=100 always toward the goal being attacked, for all teams in all periods). Some expected-goals feeds use this encoding; most raw match-event feeds do not.
    */
   attackRelative?: boolean;
   pitchDimensions?: {
@@ -703,127 +703,6 @@ export interface MatchSummary {
 }
 
 /**
- * A provider-normalised Opta event surface for visual and audit use. It packages canonical events, pass and shot projections, MA36 possession windows, enrichment counts, evidence, and caveats without tactical interpretation.
- */
-export interface OptaEventSurface {
-  id: string;
-  matchId: string;
-  provider: "opta";
-  /**
-   * Canonical event co-ordinates are normalised so x is attacking direction for the event team.
-   */
-  coordinateFrame: "team-attacking";
-  events: (
-    | ShotEvent
-    | PassEvent
-    | CarryEvent
-    | CardEvent
-    | TackleEvent
-    | InterceptionEvent
-    | DuelEvent
-    | GoalkeeperEvent
-    | ClearanceEvent
-    | SubstitutionEvent
-    | FoulCommittedEvent
-    | TakeOnEvent
-    | RecoveryEvent
-    | PressureEvent
-  )[];
-  passes: PassEvent[];
-  shots: ShotEvent[];
-  possessions: OptaPossessionWindow[];
-  /**
-   * Provider context preserved from F24 qualifiers, timestamps, and MA36 enrichment. These rows are source tags, not tactical phase classifications.
-   */
-  contextTags: {
-    eventId: string;
-    providerEventId: string;
-    kind: string;
-    period: number;
-    minute: number;
-    second: number;
-    teamId: string;
-    playerId: string | null;
-    timestampUtc: string | null;
-    qualifierCount: number;
-    possessionId: string | null;
-    sequenceId: string | null;
-    hasPressure: boolean;
-    hasPressureReceived: boolean;
-    hasPassOption: boolean;
-    hasPassTarget: boolean;
-    hasReception: boolean;
-    hasLineBreakingPass: boolean;
-    xThreatApplied: number | null;
-    xThreatRemoved: number | null;
-    sourceMeta?: {
-      [k: string]: unknown;
-    } | null;
-  }[];
-  enrichment: {
-    f24Events: number;
-    ma36Events: number;
-    canonicalEvents: number;
-    passes: number;
-    shots: number;
-    eventsWithMa36: number;
-    possessionTaggedEvents: number;
-    sequenceTaggedEvents: number;
-    pressureTaggedEvents: number;
-    pressureReceivedEvents: number;
-    receptionEvents: number;
-    lineBreakingPassEvents: number;
-    xThreatEvents: number;
-    possessionWindows: number;
-    qualifierTaggedEvents: number;
-    timestampedEvents: number;
-  };
-  evidence: string[];
-  caveat: string;
-  /**
-   * Provider-scoped metadata bag for provenance and debugging.
-   */
-  sourceMeta?: {
-    [k: string]: unknown;
-  } | null;
-}
-
-/**
- * A provider-normalised Opta/MA36 possession window grouped from enriched event rows. This is source context, not a tactical phase classification.
- */
-export interface OptaPossessionWindow {
-  id: string;
-  matchId: string;
-  provider: "opta";
-  providerPossessionId: string;
-  sequenceId: string | null;
-  teamId: string;
-  teamName: string | null;
-  period: 1 | 2 | 3 | 4 | 5;
-  startMinute: number;
-  startSecond: number;
-  endMinute: number;
-  endSecond: number;
-  eventIds: string[];
-  metrics: {
-    eventCount: number;
-    passCount: number;
-    shotCount: number;
-    pressureTaggedEventCount: number;
-    receptionCount: number;
-    lineBreakingPassCount: number;
-    xThreatApplied: number;
-    xThreatRemoved: number;
-  };
-  /**
-   * Provider-scoped metadata bag for provenance and debugging.
-   */
-  sourceMeta: {
-    [k: string]: unknown;
-  } | null;
-}
-
-/**
  * Canonical pass event normalized into Campos pitch space.
  */
 export interface PassEvent {
@@ -912,7 +791,7 @@ export interface PassEvent {
   passResult: "complete" | "incomplete" | "offside" | "out" | null;
   isAssist: boolean;
   /**
-   * Source provider identifier such as opta, statsbomb, or wyscout.
+   * Source provider identifier such as statsbomb or wyscout.
    */
   provider: string;
   /**
@@ -1023,11 +902,11 @@ export interface PressureEvent {
    */
   y: number | null;
   /**
-   * True when the pressure was applied within 5 seconds of losing possession (StatsBomb's counterpress definition). False for regular open-play pressures. Null when the source provider does not classify counterpress (for example Opta). Note: pressure coordinates are in the PRESSING team's attacker-perspective frame, so `teamId` always identifies the pressing team — consumers rendering from the in-possession team's perspective must flip axes.
+   * True when the pressure was applied within 5 seconds of losing possession (StatsBomb's counterpress definition). False for regular open-play pressures. Null when the source provider does not classify counterpress (for example some event feeds). Note: pressure coordinates are in the PRESSING team's attacker-perspective frame, so `teamId` always identifies the pressing team — consumers rendering from the in-possession team's perspective must flip axes.
    */
   counterpress: boolean | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or wyscout.
+   * Source provider identifier such as statsbomb or wyscout.
    */
   provider: string;
   /**
@@ -1089,7 +968,7 @@ export interface RecoveryEvent {
    */
   y: number | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or wyscout.
+   * Source provider identifier such as statsbomb or wyscout.
    */
   provider: string;
   /**
@@ -1216,7 +1095,7 @@ export interface ShotEvent {
   context:
     "regular-play" | "fast-break" | "set-piece" | "from-corner" | "direct-free-kick" | "penalty" | "other" | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or wyscout.
+   * Source provider identifier such as statsbomb or wyscout.
    */
   provider: string;
   /**
@@ -1308,7 +1187,7 @@ export interface Shot {
   context:
     "regular-play" | "fast-break" | "set-piece" | "from-corner" | "direct-free-kick" | "penalty" | "other" | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or wyscout.
+   * Source provider identifier such as statsbomb or wyscout.
    */
   provider: string;
   /**
@@ -1386,7 +1265,7 @@ export interface SubstitutionEvent {
    */
   playerInName: string | null;
   /**
-   * Source provider identifier such as opta, statsbomb, or wyscout.
+   * Source provider identifier such as statsbomb or wyscout.
    */
   provider: string;
   /**
@@ -1452,7 +1331,7 @@ export interface TackleEvent {
    */
   tackleOutcome: "won" | "lost";
   /**
-   * Source provider identifier such as opta, statsbomb, or wyscout.
+   * Source provider identifier such as statsbomb or wyscout.
    */
   provider: string;
   /**
@@ -1518,7 +1397,7 @@ export interface TakeOnEvent {
    */
   takeOnResult: "complete" | "incomplete";
   /**
-   * Source provider identifier such as opta, statsbomb, or wyscout.
+   * Source provider identifier such as statsbomb or wyscout.
    */
   provider: string;
   /**
@@ -1601,7 +1480,7 @@ export interface TeamShapeSnapshot {
   movements: {
     side: "home" | "away";
     playerId: string;
-    optaId: string | null;
+    crosswalkPlayerId: string | null;
     shirtNumber: number | null;
     x: number;
     y: number;
@@ -1617,7 +1496,7 @@ export interface TeamShapeSnapshot {
   facingHints: {
     side: "home" | "away";
     playerId: string;
-    optaId: string | null;
+    crosswalkPlayerId: string | null;
     shirtNumber: number | null;
     x: number;
     y: number;
@@ -1633,7 +1512,7 @@ export interface TeamShapeSnapshot {
   candidateLanes: {
     side: "home" | "away";
     receiverPlayerId: string;
-    receiverOptaId: string | null;
+    receiverCrosswalkPlayerId: string | null;
     receiverShirtNumber: number | null;
     x: number;
     y: number;
@@ -1829,9 +1708,9 @@ export interface TrackingFrameSnapshot {
      */
     playerId: string;
     /**
-     * Opta player identifier when the provider crosswalk supplies it.
+     * Secondary player identifier when the provider crosswalk supplies it.
      */
-    optaId: string | null;
+    crosswalkPlayerId: string | null;
     /**
      * Shirt number when supplied.
      */

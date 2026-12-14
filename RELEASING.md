@@ -11,7 +11,7 @@ Five packages currently publish to npm under the `@withqwerty` scope:
 | Package                       | Role                                                      |
 | ----------------------------- | --------------------------------------------------------- |
 | `@withqwerty/campos-schema`   | Canonical TypeScript types generated from JSON schemas    |
-| `@withqwerty/campos-adapters` | Provider normalization (Opta, StatsBomb, Wyscout)         |
+| `@withqwerty/campos-adapters` | Provider normalization (StatsBomb, Wyscout)               |
 | `@withqwerty/campos-stadia`   | React pitch primitives                                    |
 | `@withqwerty/campos-react`    | React SVG chart components, compute logic, and main entry |
 | `@withqwerty/campos-static`   | Node-side SVG/PNG export for the stable export contract   |

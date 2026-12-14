@@ -125,7 +125,7 @@ export function metricaTrackingFrameFromKloppy(
     players.push({
       side: player.side,
       playerId,
-      optaId: null,
+      crosswalkPlayerId: null,
       shirtNumber: numericShirt(player.shirtNumber),
       x: projected.x,
       y: projected.y,

@@ -6,7 +6,7 @@ Primary architecture docs:
 
 Active workspace packages:
 - packages/react: primary runtime package for chart components such as <ShotMap />
-- packages/adapters: provider normalization such as fromOpta.shots()
+- packages/adapters: provider normalization such as fromStatsBomb.shots()
 - packages/schema: canonical football types and schema helpers
 - packages/stadia: pitch and goal primitives for football surfaces
 - packages/static: server-side SVG/PNG export

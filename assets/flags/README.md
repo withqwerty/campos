@@ -4,7 +4,7 @@
 
 ## Why FIFA codes?
 
-In football, England, Scotland, Wales, and Northern Ireland are separate entities — not subdivisions of "GBR" as in ISO 3166. FIFA codes are the standard identifier in football data and match how providers like StatsBomb, Opta, and Transfermarkt refer to nationalities.
+In football, England, Scotland, Wales, and Northern Ireland are separate entities — not subdivisions of "GBR" as in ISO 3166. FIFA codes are the standard identifier in football data and match how providers like StatsBomb and Transfermarkt refer to nationalities.
 
 ## Lookup utility
 

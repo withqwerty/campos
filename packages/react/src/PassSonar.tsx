@@ -193,7 +193,7 @@ export type PassSonarProps = Omit<ComputePassSonarInput, "subjectKind"> & {
    * - `"frequency"` — single annular wedge per bin, filled from a
    *   sequential ramp keyed off attempted pass count. Useful when the
    *   length encoding already carries another dimension (e.g. wedge
-   *   length = mean pass length), matching the mplsoccer McLachBot idiom.
+   *   length = mean pass length), matching the mplsoccer idiom.
    * - `"metric"` — single annular wedge per bin, filled from a sequential
    *   or diverging ramp keyed off {@link ComputePassSonarInput.metricForPass}.
    *   Supply any per-pass numeric function (xP overperformance, xT delta,

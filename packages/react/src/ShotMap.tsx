@@ -76,7 +76,7 @@ export type ShotMapProps = {
   shots: ComputeShotMapInput["shots"];
   preset?: ShotMapPreset;
   /**
-   * xG color ramp. Defaults per preset: `opta` → `"turbo"`, `statsbomb` →
+   * xG color ramp. Defaults per preset: `hollow` → `"turbo"`, `statsbomb` →
    * `"magma"` (perceptually uniform, Tufte-aligned), editorial presets vary.
    *
    * Breaking change (v0.2, chart-library follow-through): marker radius now
@@ -279,7 +279,7 @@ function renderMarker(
     ...(sharedScale != null ? { sharedScale } : {}),
   };
   const s = resolveStyleValue(style?.size, context) ?? marker.visualSize;
-  // Opta preset uses transparent fill for non-goals — give them a thin
+  // The hollow preset uses transparent fill for non-goals — give them a thin
   // outline so they're visible on any pitch background.
   const needsContrastOutline = marker.fillOpacity === 0;
   const outlineColor = needsContrastOutline

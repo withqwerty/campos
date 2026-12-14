@@ -26,7 +26,7 @@ const basePasses: PassEvent[] = [
     passType: "ground",
     passResult: "complete",
     isAssist: false,
-    provider: "opta",
+    provider: "statsbomb",
     providerEventId: "100",
   },
   {
@@ -50,7 +50,7 @@ const basePasses: PassEvent[] = [
     passType: "through-ball",
     passResult: "complete",
     isAssist: true,
-    provider: "opta",
+    provider: "statsbomb",
     providerEventId: "200",
   },
   {
@@ -74,7 +74,7 @@ const basePasses: PassEvent[] = [
     passType: "high",
     passResult: "incomplete",
     isAssist: false,
-    provider: "opta",
+    provider: "statsbomb",
     providerEventId: "300",
   },
 ];

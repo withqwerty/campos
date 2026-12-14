@@ -693,77 +693,66 @@
   "31213": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "x": 10.0,
       "y": 50.0
     },
     {
       "code": "RCB",
-      "opta": 6,
       "slot": 2,
       "x": 26.0,
       "y": 30.0
     },
     {
       "code": "CB",
-      "opta": 5,
       "slot": 3,
       "x": 26.0,
       "y": 50.0
     },
     {
       "code": "LCB",
-      "opta": 4,
       "slot": 4,
       "x": 26.0,
       "y": 70.0
     },
     {
       "code": "CDM",
-      "opta": 8,
       "slot": 5,
       "x": 42.0,
       "y": 50.0
     },
     {
       "code": "RCM",
-      "opta": 2,
       "slot": 6,
       "x": 58.0,
       "y": 30.0
     },
     {
       "code": "LCM",
-      "opta": 3,
       "slot": 7,
       "x": 58.0,
       "y": 70.0
     },
     {
       "code": "RW",
-      "opta": 10,
       "slot": 8,
       "x": 74.0,
       "y": 10.0
     },
     {
       "code": "CAM",
-      "opta": 7,
       "slot": 9,
       "x": 74.0,
       "y": 50.0
     },
     {
       "code": "LW",
-      "opta": 11,
       "slot": 10,
       "x": 74.0,
       "y": 90.0
     },
     {
       "code": "ST",
-      "opta": 9,
       "slot": 11,
       "x": 90.0,
       "y": 50.0
@@ -851,77 +840,66 @@
   "31312": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "x": 10.0,
       "y": 50.0
     },
     {
       "code": "RCB",
-      "opta": 6,
       "slot": 2,
       "x": 23.33,
       "y": 30.0
     },
     {
       "code": "CB",
-      "opta": 5,
       "slot": 3,
       "x": 23.33,
       "y": 50.0
     },
     {
       "code": "LCB",
-      "opta": 4,
       "slot": 4,
       "x": 23.33,
       "y": 70.0
     },
     {
       "code": "CDM",
-      "opta": 7,
       "slot": 5,
       "x": 36.67,
       "y": 50.0
     },
     {
       "code": "RCM",
-      "opta": 2,
       "slot": 6,
       "x": 50.0,
       "y": 30.0
     },
     {
       "code": "CM",
-      "opta": 8,
       "slot": 7,
       "x": 50.0,
       "y": 50.0
     },
     {
       "code": "LCM",
-      "opta": 3,
       "slot": 8,
       "x": 50.0,
       "y": 70.0
     },
     {
       "code": "RCF",
-      "opta": 10,
       "slot": 9,
       "x": 90.0,
       "y": 30.0
     },
     {
       "code": "LCF",
-      "opta": 11,
       "slot": 10,
       "x": 90.0,
       "y": 70.0
     },
     {
       "code": "SS",
-      "opta": 9,
       "slot": 11,
       "x": 76.67,
       "y": 50.0
@@ -930,7 +908,6 @@
   "3142": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "x": 10.0,
@@ -938,7 +915,6 @@
     },
     {
       "code": "RCB",
-      "opta": 5,
       "slot": 2,
       "statsbomb": [3],
       "x": 26.0,
@@ -946,7 +922,6 @@
     },
     {
       "code": "CB",
-      "opta": 4,
       "slot": 3,
       "statsbomb": [4],
       "x": 26.0,
@@ -954,7 +929,6 @@
     },
     {
       "code": "LCB",
-      "opta": 6,
       "slot": 4,
       "statsbomb": [5],
       "x": 26.0,
@@ -962,7 +936,6 @@
     },
     {
       "code": "CDM",
-      "opta": 8,
       "slot": 5,
       "statsbomb": [10],
       "x": 42.0,
@@ -970,7 +943,6 @@
     },
     {
       "code": "RM",
-      "opta": 2,
       "slot": 6,
       "statsbomb": [12],
       "x": 58.0,
@@ -978,7 +950,6 @@
     },
     {
       "code": "RCM",
-      "opta": 7,
       "slot": 7,
       "statsbomb": [13],
       "x": 58.0,
@@ -986,7 +957,6 @@
     },
     {
       "code": "LCM",
-      "opta": 11,
       "slot": 8,
       "statsbomb": [15],
       "x": 58.0,
@@ -994,7 +964,6 @@
     },
     {
       "code": "LM",
-      "opta": 3,
       "slot": 9,
       "statsbomb": [16],
       "x": 58.0,
@@ -1002,7 +971,6 @@
     },
     {
       "code": "RCF",
-      "opta": 9,
       "slot": 10,
       "statsbomb": [22],
       "x": 90.0,
@@ -1010,7 +978,6 @@
     },
     {
       "code": "LCF",
-      "opta": 10,
       "slot": 11,
       "statsbomb": [24],
       "x": 90.0,
@@ -1268,77 +1235,66 @@
   "3241": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "x": 10.0,
       "y": 50.0
     },
     {
       "code": "RCB",
-      "opta": 6,
       "slot": 2,
       "x": 26.0,
       "y": 30.0
     },
     {
       "code": "CB",
-      "opta": 5,
       "slot": 3,
       "x": 26.0,
       "y": 50.0
     },
     {
       "code": "LCB",
-      "opta": 4,
       "slot": 4,
       "x": 26.0,
       "y": 70.0
     },
     {
       "code": "RDM",
-      "opta": 2,
       "slot": 5,
       "x": 42.0,
       "y": 37.5
     },
     {
       "code": "LDM",
-      "opta": 3,
       "slot": 6,
       "x": 42.0,
       "y": 62.5
     },
     {
       "code": "RW",
-      "opta": 10,
       "slot": 7,
       "x": 74.0,
       "y": 12.5
     },
     {
       "code": "RAM",
-      "opta": 7,
       "slot": 8,
       "x": 74.0,
       "y": 37.5
     },
     {
       "code": "LAM",
-      "opta": 8,
       "slot": 9,
       "x": 74.0,
       "y": 62.5
     },
     {
       "code": "LW",
-      "opta": 11,
       "slot": 10,
       "x": 74.0,
       "y": 87.5
     },
     {
       "code": "ST",
-      "opta": 9,
       "slot": 11,
       "x": 90.0,
       "y": 50.0
@@ -1426,7 +1382,6 @@
   "3331": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "wyscout": "gk",
       "x": 10.0,
@@ -1434,7 +1389,6 @@
     },
     {
       "code": "RCB",
-      "opta": 6,
       "slot": 2,
       "wyscout": "rcb3",
       "x": 26.0,
@@ -1442,7 +1396,6 @@
     },
     {
       "code": "CB",
-      "opta": 5,
       "slot": 3,
       "wyscout": "cb",
       "x": 26.0,
@@ -1450,7 +1403,6 @@
     },
     {
       "code": "LCB",
-      "opta": 4,
       "slot": 4,
       "wyscout": "lcb3",
       "x": 26.0,
@@ -1458,7 +1410,6 @@
     },
     {
       "code": "RDM",
-      "opta": 2,
       "slot": 5,
       "wyscout": "rcmf3",
       "x": 42.0,
@@ -1466,7 +1417,6 @@
     },
     {
       "code": "CDM",
-      "opta": 8,
       "slot": 6,
       "wyscout": "dmf",
       "x": 42.0,
@@ -1474,7 +1424,6 @@
     },
     {
       "code": "LDM",
-      "opta": 3,
       "slot": 7,
       "wyscout": "lcmf3",
       "x": 42.0,
@@ -1482,7 +1431,6 @@
     },
     {
       "code": "RM",
-      "opta": 10,
       "slot": 8,
       "wyscout": "ramf",
       "x": 58.0,
@@ -1490,7 +1438,6 @@
     },
     {
       "code": "LM",
-      "opta": 11,
       "slot": 9,
       "wyscout": "lamf",
       "x": 58.0,
@@ -1498,7 +1445,6 @@
     },
     {
       "code": "CAM",
-      "opta": 7,
       "slot": 10,
       "wyscout": "amf",
       "x": 74.0,
@@ -1506,7 +1452,6 @@
     },
     {
       "code": "ST",
-      "opta": 9,
       "slot": 11,
       "wyscout": "cf",
       "x": 90.0,
@@ -1653,7 +1598,6 @@
   "3412": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -1662,7 +1606,6 @@
     },
     {
       "code": "RCB",
-      "opta": 6,
       "slot": 2,
       "statsbomb": [3],
       "wyscout": "rcb3",
@@ -1671,7 +1614,6 @@
     },
     {
       "code": "CB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [4],
       "wyscout": "cb",
@@ -1680,7 +1622,6 @@
     },
     {
       "code": "LCB",
-      "opta": 4,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb3",
@@ -1689,7 +1630,6 @@
     },
     {
       "code": "RWB",
-      "opta": 2,
       "slot": 5,
       "statsbomb": [7, 12],
       "wyscout": "rwb",
@@ -1698,7 +1638,6 @@
     },
     {
       "code": "LWB",
-      "opta": 3,
       "slot": 6,
       "statsbomb": [8, 16],
       "wyscout": "lwb",
@@ -1707,7 +1646,6 @@
     },
     {
       "code": "RCM",
-      "opta": 7,
       "slot": 7,
       "statsbomb": [9, 13],
       "wyscout": "rcmf",
@@ -1716,7 +1654,6 @@
     },
     {
       "code": "LCM",
-      "opta": 8,
       "slot": 8,
       "statsbomb": [11, 15],
       "wyscout": "lcmf",
@@ -1725,7 +1662,6 @@
     },
     {
       "code": "CAM",
-      "opta": 9,
       "slot": 9,
       "statsbomb": [19],
       "wyscout": "amf",
@@ -1734,7 +1670,6 @@
     },
     {
       "code": "RCF",
-      "opta": 10,
       "slot": 10,
       "statsbomb": [22],
       "wyscout": "ss",
@@ -1743,7 +1678,6 @@
     },
     {
       "code": "LCF",
-      "opta": 11,
       "slot": 11,
       "statsbomb": [24],
       "wyscout": "cf",
@@ -1754,7 +1688,6 @@
   "3412flat": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -1763,7 +1696,6 @@
     },
     {
       "code": "RCB",
-      "opta": 6,
       "slot": 2,
       "statsbomb": [3],
       "wyscout": "rcb3",
@@ -1772,7 +1704,6 @@
     },
     {
       "code": "CB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [4],
       "wyscout": "cb",
@@ -1781,7 +1712,6 @@
     },
     {
       "code": "LCB",
-      "opta": 4,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb3",
@@ -1790,7 +1720,6 @@
     },
     {
       "code": "RM",
-      "opta": 2,
       "slot": 5,
       "statsbomb": [7, 12],
       "wyscout": "rwb",
@@ -1799,7 +1728,6 @@
     },
     {
       "code": "LM",
-      "opta": 3,
       "slot": 6,
       "statsbomb": [8, 16],
       "wyscout": "lwb",
@@ -1808,7 +1736,6 @@
     },
     {
       "code": "RCM",
-      "opta": 7,
       "slot": 7,
       "statsbomb": [9, 13],
       "wyscout": "rcmf",
@@ -1817,7 +1744,6 @@
     },
     {
       "code": "LCM",
-      "opta": 8,
       "slot": 8,
       "statsbomb": [11, 15],
       "wyscout": "lcmf",
@@ -1826,7 +1752,6 @@
     },
     {
       "code": "CAM",
-      "opta": 9,
       "slot": 9,
       "statsbomb": [19],
       "wyscout": "amf",
@@ -1835,7 +1760,6 @@
     },
     {
       "code": "RCF",
-      "opta": 10,
       "slot": 10,
       "statsbomb": [22],
       "wyscout": "ss",
@@ -1844,7 +1768,6 @@
     },
     {
       "code": "LCF",
-      "opta": 11,
       "slot": 11,
       "statsbomb": [24],
       "wyscout": "cf",
@@ -1927,7 +1850,6 @@
   "3421": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -1936,7 +1858,6 @@
     },
     {
       "code": "RCB",
-      "opta": 6,
       "slot": 2,
       "statsbomb": [3],
       "wyscout": "rcb3",
@@ -1945,7 +1866,6 @@
     },
     {
       "code": "CB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [4],
       "wyscout": "cb",
@@ -1954,7 +1874,6 @@
     },
     {
       "code": "LCB",
-      "opta": 4,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb3",
@@ -1963,7 +1882,6 @@
     },
     {
       "code": "RWB",
-      "opta": 2,
       "slot": 5,
       "statsbomb": [7, 12],
       "wyscout": "rwb",
@@ -1972,7 +1890,6 @@
     },
     {
       "code": "RDM",
-      "opta": 7,
       "slot": 6,
       "statsbomb": [9, 13],
       "wyscout": "rcmf",
@@ -1981,7 +1898,6 @@
     },
     {
       "code": "LDM",
-      "opta": 8,
       "slot": 7,
       "statsbomb": [11, 15],
       "wyscout": "lcmf",
@@ -1990,7 +1906,6 @@
     },
     {
       "code": "LWB",
-      "opta": 3,
       "slot": 8,
       "statsbomb": [8, 16],
       "wyscout": "lwb",
@@ -1999,7 +1914,6 @@
     },
     {
       "code": "RAM",
-      "opta": 10,
       "slot": 9,
       "statsbomb": [18, 17],
       "wyscout": "ramf",
@@ -2008,7 +1922,6 @@
     },
     {
       "code": "LAM",
-      "opta": 11,
       "slot": 10,
       "statsbomb": [20, 21],
       "wyscout": "lamf",
@@ -2017,7 +1930,6 @@
     },
     {
       "code": "ST",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [23],
       "wyscout": "cf",
@@ -2028,7 +1940,6 @@
   "3421flat": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -2037,7 +1948,6 @@
     },
     {
       "code": "RCB",
-      "opta": 6,
       "slot": 2,
       "statsbomb": [3],
       "wyscout": "rcb3",
@@ -2046,7 +1956,6 @@
     },
     {
       "code": "CB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [4],
       "wyscout": "cb",
@@ -2055,7 +1964,6 @@
     },
     {
       "code": "LCB",
-      "opta": 4,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb3",
@@ -2064,7 +1972,6 @@
     },
     {
       "code": "RM",
-      "opta": 2,
       "slot": 5,
       "statsbomb": [7, 12],
       "wyscout": "rwb",
@@ -2073,7 +1980,6 @@
     },
     {
       "code": "RDM",
-      "opta": 7,
       "slot": 6,
       "statsbomb": [9, 13],
       "wyscout": "rcmf",
@@ -2082,7 +1988,6 @@
     },
     {
       "code": "LDM",
-      "opta": 8,
       "slot": 7,
       "statsbomb": [11, 15],
       "wyscout": "lcmf",
@@ -2091,7 +1996,6 @@
     },
     {
       "code": "LM",
-      "opta": 3,
       "slot": 8,
       "statsbomb": [8, 16],
       "wyscout": "lwb",
@@ -2100,7 +2004,6 @@
     },
     {
       "code": "RAM",
-      "opta": 10,
       "slot": 9,
       "statsbomb": [18, 17],
       "wyscout": "ramf",
@@ -2109,7 +2012,6 @@
     },
     {
       "code": "LAM",
-      "opta": 11,
       "slot": 10,
       "statsbomb": [20, 21],
       "wyscout": "lamf",
@@ -2118,7 +2020,6 @@
     },
     {
       "code": "ST",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [23],
       "wyscout": "cf",
@@ -2129,7 +2030,6 @@
   "343": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -2138,7 +2038,6 @@
     },
     {
       "code": "RCB",
-      "opta": 6,
       "slot": 2,
       "statsbomb": [3],
       "wyscout": "rcb3",
@@ -2147,7 +2046,6 @@
     },
     {
       "code": "CB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [4],
       "wyscout": "cb",
@@ -2156,7 +2054,6 @@
     },
     {
       "code": "LCB",
-      "opta": 4,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb3",
@@ -2165,7 +2062,6 @@
     },
     {
       "code": "RWB",
-      "opta": 2,
       "slot": 5,
       "statsbomb": [7, 12],
       "wyscout": "rwb",
@@ -2174,7 +2070,6 @@
     },
     {
       "code": "LWB",
-      "opta": 3,
       "slot": 6,
       "statsbomb": [8, 16],
       "wyscout": "lwb",
@@ -2183,7 +2078,6 @@
     },
     {
       "code": "RCM",
-      "opta": 7,
       "slot": 7,
       "statsbomb": [9, 13],
       "wyscout": "rcmf",
@@ -2192,7 +2086,6 @@
     },
     {
       "code": "LCM",
-      "opta": 8,
       "slot": 8,
       "statsbomb": [11, 15],
       "wyscout": "lcmf",
@@ -2201,7 +2094,6 @@
     },
     {
       "code": "RW",
-      "opta": 10,
       "slot": 9,
       "statsbomb": [17, 22, 18],
       "wyscout": "rwf",
@@ -2210,7 +2102,6 @@
     },
     {
       "code": "LW",
-      "opta": 11,
       "slot": 10,
       "statsbomb": [21, 24, 20],
       "wyscout": "lwf",
@@ -2219,7 +2110,6 @@
     },
     {
       "code": "ST",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [23, 25],
       "wyscout": "cf",
@@ -2230,7 +2120,6 @@
   "343flat": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -2239,7 +2128,6 @@
     },
     {
       "code": "RCB",
-      "opta": 6,
       "slot": 2,
       "statsbomb": [3],
       "wyscout": "rcb3",
@@ -2248,7 +2136,6 @@
     },
     {
       "code": "CB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [4],
       "wyscout": "cb",
@@ -2257,7 +2144,6 @@
     },
     {
       "code": "LCB",
-      "opta": 4,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb3",
@@ -2266,7 +2152,6 @@
     },
     {
       "code": "RM",
-      "opta": 2,
       "slot": 5,
       "statsbomb": [7, 12],
       "wyscout": "rwb",
@@ -2275,7 +2160,6 @@
     },
     {
       "code": "LM",
-      "opta": 3,
       "slot": 6,
       "statsbomb": [8, 16],
       "wyscout": "lwb",
@@ -2284,7 +2168,6 @@
     },
     {
       "code": "RCM",
-      "opta": 7,
       "slot": 7,
       "statsbomb": [9, 13],
       "wyscout": "rcmf",
@@ -2293,7 +2176,6 @@
     },
     {
       "code": "LCM",
-      "opta": 8,
       "slot": 8,
       "statsbomb": [11, 15],
       "wyscout": "lcmf",
@@ -2302,7 +2184,6 @@
     },
     {
       "code": "RW",
-      "opta": 10,
       "slot": 9,
       "statsbomb": [17, 22, 18],
       "wyscout": "rwf",
@@ -2311,7 +2192,6 @@
     },
     {
       "code": "LW",
-      "opta": 11,
       "slot": 10,
       "statsbomb": [21, 24, 20],
       "wyscout": "lwf",
@@ -2320,7 +2200,6 @@
     },
     {
       "code": "ST",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [23, 25],
       "wyscout": "cf",
@@ -2403,7 +2282,6 @@
   "3511": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -2412,7 +2290,6 @@
     },
     {
       "code": "RCB",
-      "opta": 5,
       "slot": 2,
       "statsbomb": [3],
       "wyscout": "rcb3",
@@ -2421,7 +2298,6 @@
     },
     {
       "code": "CB",
-      "opta": 6,
       "slot": 3,
       "statsbomb": [4],
       "wyscout": "cb",
@@ -2430,7 +2306,6 @@
     },
     {
       "code": "LCB",
-      "opta": 4,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb3",
@@ -2439,7 +2314,6 @@
     },
     {
       "code": "RWB",
-      "opta": 2,
       "slot": 5,
       "statsbomb": [7, 12],
       "wyscout": "rcmf3",
@@ -2448,7 +2322,6 @@
     },
     {
       "code": "CDM",
-      "opta": 11,
       "slot": 6,
       "statsbomb": [10, 14],
       "wyscout": "dmf",
@@ -2457,7 +2330,6 @@
     },
     {
       "code": "LWB",
-      "opta": 3,
       "slot": 7,
       "statsbomb": [8, 16],
       "wyscout": "lcmf3",
@@ -2466,7 +2338,6 @@
     },
     {
       "code": "RCM",
-      "opta": 7,
       "slot": 8,
       "statsbomb": [13, 9],
       "wyscout": "rw",
@@ -2475,7 +2346,6 @@
     },
     {
       "code": "LCM",
-      "opta": 8,
       "slot": 9,
       "statsbomb": [15, 11],
       "wyscout": "lw",
@@ -2484,7 +2354,6 @@
     },
     {
       "code": "CAM",
-      "opta": 10,
       "slot": 10,
       "statsbomb": [19, 25],
       "wyscout": "amf",
@@ -2493,7 +2362,6 @@
     },
     {
       "code": "ST",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [23],
       "wyscout": "cf",
@@ -2504,7 +2372,6 @@
   "3511flat": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -2513,7 +2380,6 @@
     },
     {
       "code": "RCB",
-      "opta": 5,
       "slot": 2,
       "statsbomb": [3],
       "wyscout": "rcb3",
@@ -2522,7 +2388,6 @@
     },
     {
       "code": "CB",
-      "opta": 6,
       "slot": 3,
       "statsbomb": [4],
       "wyscout": "cb",
@@ -2531,7 +2396,6 @@
     },
     {
       "code": "LCB",
-      "opta": 4,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb3",
@@ -2540,7 +2404,6 @@
     },
     {
       "code": "RM",
-      "opta": 2,
       "slot": 5,
       "statsbomb": [7, 12],
       "wyscout": "rcmf3",
@@ -2549,7 +2412,6 @@
     },
     {
       "code": "CDM",
-      "opta": 11,
       "slot": 6,
       "statsbomb": [10, 14],
       "wyscout": "dmf",
@@ -2558,7 +2420,6 @@
     },
     {
       "code": "LM",
-      "opta": 3,
       "slot": 7,
       "statsbomb": [8, 16],
       "wyscout": "lcmf3",
@@ -2567,7 +2428,6 @@
     },
     {
       "code": "RCM",
-      "opta": 7,
       "slot": 8,
       "statsbomb": [13, 9],
       "wyscout": "rw",
@@ -2576,7 +2436,6 @@
     },
     {
       "code": "LCM",
-      "opta": 8,
       "slot": 9,
       "statsbomb": [15, 11],
       "wyscout": "lw",
@@ -2585,7 +2444,6 @@
     },
     {
       "code": "CAM",
-      "opta": 10,
       "slot": 10,
       "statsbomb": [19, 25],
       "wyscout": "amf",
@@ -2594,7 +2452,6 @@
     },
     {
       "code": "ST",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [23],
       "wyscout": "cf",
@@ -2605,7 +2462,6 @@
   "352": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -2614,7 +2470,6 @@
     },
     {
       "code": "RCB",
-      "opta": 6,
       "slot": 2,
       "statsbomb": [3],
       "wyscout": "rcb3",
@@ -2623,7 +2478,6 @@
     },
     {
       "code": "CB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [4],
       "wyscout": "cb",
@@ -2632,7 +2486,6 @@
     },
     {
       "code": "LCB",
-      "opta": 4,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb3",
@@ -2641,7 +2494,6 @@
     },
     {
       "code": "RWB",
-      "opta": 2,
       "slot": 5,
       "statsbomb": [7, 12, 17],
       "wyscout": "rwb",
@@ -2650,7 +2502,6 @@
     },
     {
       "code": "LWB",
-      "opta": 3,
       "slot": 6,
       "statsbomb": [8, 16, 21],
       "wyscout": "lwb",
@@ -2659,7 +2510,6 @@
     },
     {
       "code": "RCM",
-      "opta": 7,
       "slot": 7,
       "statsbomb": [13, 18],
       "wyscout": "rcmf3",
@@ -2668,7 +2518,6 @@
     },
     {
       "code": "CM",
-      "opta": 11,
       "slot": 8,
       "statsbomb": [10, 14],
       "wyscout": "dmf",
@@ -2677,7 +2526,6 @@
     },
     {
       "code": "LCM",
-      "opta": 8,
       "slot": 9,
       "statsbomb": [15, 20],
       "wyscout": "lcmf3",
@@ -2686,7 +2534,6 @@
     },
     {
       "code": "RCF",
-      "opta": 10,
       "slot": 10,
       "statsbomb": [22],
       "wyscout": "ss",
@@ -2695,7 +2542,6 @@
     },
     {
       "code": "LCF",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [24],
       "wyscout": "cf",
@@ -2785,7 +2631,6 @@
   "41212": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "x": 10.0,
@@ -2793,7 +2638,6 @@
     },
     {
       "code": "RB",
-      "opta": 2,
       "slot": 2,
       "statsbomb": [2],
       "x": 26.0,
@@ -2801,7 +2645,6 @@
     },
     {
       "code": "RCB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [3],
       "x": 26.0,
@@ -2809,7 +2652,6 @@
     },
     {
       "code": "LCB",
-      "opta": 6,
       "slot": 4,
       "statsbomb": [5],
       "x": 26.0,
@@ -2817,7 +2659,6 @@
     },
     {
       "code": "LB",
-      "opta": 3,
       "slot": 5,
       "statsbomb": [6],
       "x": 26.0,
@@ -2825,7 +2666,6 @@
     },
     {
       "code": "CDM",
-      "opta": 4,
       "slot": 6,
       "statsbomb": [10],
       "x": 42.0,
@@ -2833,7 +2673,6 @@
     },
     {
       "code": "RCM",
-      "opta": 7,
       "slot": 7,
       "statsbomb": [13, 12],
       "x": 58.0,
@@ -2841,7 +2680,6 @@
     },
     {
       "code": "LCM",
-      "opta": 11,
       "slot": 8,
       "statsbomb": [15, 16],
       "x": 58.0,
@@ -2849,7 +2687,6 @@
     },
     {
       "code": "CAM",
-      "opta": 8,
       "slot": 9,
       "statsbomb": [19, 25],
       "x": 74.0,
@@ -2857,7 +2694,6 @@
     },
     {
       "code": "RCF",
-      "opta": 10,
       "slot": 10,
       "statsbomb": [22],
       "x": 90.0,
@@ -2865,7 +2701,6 @@
     },
     {
       "code": "LCF",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [24],
       "x": 90.0,
@@ -3026,7 +2861,6 @@
   "4132": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -3035,7 +2869,6 @@
     },
     {
       "code": "RB",
-      "opta": 2,
       "slot": 2,
       "statsbomb": [2],
       "wyscout": "rb",
@@ -3044,7 +2877,6 @@
     },
     {
       "code": "RCB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [3],
       "wyscout": "rcb",
@@ -3053,7 +2885,6 @@
     },
     {
       "code": "LCB",
-      "opta": 6,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb",
@@ -3062,7 +2893,6 @@
     },
     {
       "code": "LB",
-      "opta": 3,
       "slot": 5,
       "statsbomb": [6],
       "wyscout": "lb",
@@ -3071,7 +2901,6 @@
     },
     {
       "code": "CDM",
-      "opta": 4,
       "slot": 6,
       "statsbomb": [10],
       "wyscout": "dmf",
@@ -3080,7 +2909,6 @@
     },
     {
       "code": "RW",
-      "opta": 7,
       "slot": 7,
       "statsbomb": [17, 12],
       "wyscout": "ramf",
@@ -3089,7 +2917,6 @@
     },
     {
       "code": "CAM",
-      "opta": 8,
       "slot": 8,
       "statsbomb": [19],
       "wyscout": "amf",
@@ -3098,7 +2925,6 @@
     },
     {
       "code": "LW",
-      "opta": 11,
       "slot": 9,
       "statsbomb": [21, 16],
       "wyscout": "lamf",
@@ -3107,7 +2933,6 @@
     },
     {
       "code": "RCF",
-      "opta": 9,
       "slot": 10,
       "statsbomb": [22],
       "wyscout": "ss",
@@ -3116,7 +2941,6 @@
     },
     {
       "code": "LCF",
-      "opta": 10,
       "slot": 11,
       "statsbomb": [24],
       "wyscout": "cf",
@@ -3127,7 +2951,6 @@
   "4141": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -3136,7 +2959,6 @@
     },
     {
       "code": "RB",
-      "opta": 2,
       "slot": 2,
       "statsbomb": [2],
       "wyscout": "rb",
@@ -3145,7 +2967,6 @@
     },
     {
       "code": "RCB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [3],
       "wyscout": "rcb",
@@ -3154,7 +2975,6 @@
     },
     {
       "code": "LCB",
-      "opta": 6,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb",
@@ -3163,7 +2983,6 @@
     },
     {
       "code": "LB",
-      "opta": 3,
       "slot": 5,
       "statsbomb": [6],
       "wyscout": "lb",
@@ -3172,7 +2991,6 @@
     },
     {
       "code": "CDM",
-      "opta": 4,
       "slot": 6,
       "statsbomb": [10, 14],
       "wyscout": "dmf",
@@ -3181,7 +2999,6 @@
     },
     {
       "code": "RM",
-      "opta": 7,
       "slot": 7,
       "statsbomb": [12, 17],
       "wyscout": "rw",
@@ -3190,7 +3007,6 @@
     },
     {
       "code": "RCM",
-      "opta": 8,
       "slot": 8,
       "statsbomb": [13, 18],
       "wyscout": "rcmf",
@@ -3199,7 +3015,6 @@
     },
     {
       "code": "LCM",
-      "opta": 10,
       "slot": 9,
       "statsbomb": [15, 20],
       "wyscout": "lcmf",
@@ -3208,7 +3023,6 @@
     },
     {
       "code": "LM",
-      "opta": 11,
       "slot": 10,
       "statsbomb": [16, 21],
       "wyscout": "lw",
@@ -3217,7 +3031,6 @@
     },
     {
       "code": "ST",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [23],
       "wyscout": "cf",
@@ -3685,7 +3498,6 @@
   "4222": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -3694,7 +3506,6 @@
     },
     {
       "code": "RB",
-      "opta": 2,
       "slot": 2,
       "statsbomb": [2],
       "wyscout": "rb",
@@ -3703,7 +3514,6 @@
     },
     {
       "code": "RCB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [3],
       "wyscout": "rcb",
@@ -3712,7 +3522,6 @@
     },
     {
       "code": "LCB",
-      "opta": 6,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb",
@@ -3721,7 +3530,6 @@
     },
     {
       "code": "LB",
-      "opta": 3,
       "slot": 5,
       "statsbomb": [6],
       "wyscout": "lb",
@@ -3730,7 +3538,6 @@
     },
     {
       "code": "RCM",
-      "opta": 4,
       "slot": 6,
       "statsbomb": [13, 9],
       "wyscout": "rdmf",
@@ -3739,7 +3546,6 @@
     },
     {
       "code": "LCM",
-      "opta": 8,
       "slot": 7,
       "statsbomb": [15, 11],
       "wyscout": "ldmf",
@@ -3748,7 +3554,6 @@
     },
     {
       "code": "RW",
-      "opta": 7,
       "slot": 8,
       "statsbomb": [17, 12, 18],
       "wyscout": "ramf",
@@ -3757,7 +3562,6 @@
     },
     {
       "code": "LW",
-      "opta": 11,
       "slot": 9,
       "statsbomb": [21, 16, 20],
       "wyscout": "lamf",
@@ -3766,7 +3570,6 @@
     },
     {
       "code": "RCF",
-      "opta": 10,
       "slot": 10,
       "statsbomb": [22],
       "wyscout": "ss",
@@ -3775,7 +3578,6 @@
     },
     {
       "code": "LCF",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [24],
       "wyscout": "cf",
@@ -3786,7 +3588,6 @@
   "4231": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -3795,7 +3596,6 @@
     },
     {
       "code": "RB",
-      "opta": 2,
       "slot": 2,
       "statsbomb": [2],
       "wyscout": "rb",
@@ -3804,7 +3604,6 @@
     },
     {
       "code": "RCB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [3],
       "wyscout": "rcb",
@@ -3813,7 +3612,6 @@
     },
     {
       "code": "LCB",
-      "opta": 6,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb",
@@ -3822,7 +3620,6 @@
     },
     {
       "code": "LB",
-      "opta": 3,
       "slot": 5,
       "statsbomb": [6],
       "wyscout": "lb",
@@ -3831,7 +3628,6 @@
     },
     {
       "code": "RDM",
-      "opta": 8,
       "slot": 6,
       "statsbomb": [9, 13],
       "wyscout": "rdmf",
@@ -3840,7 +3636,6 @@
     },
     {
       "code": "LDM",
-      "opta": 4,
       "slot": 7,
       "statsbomb": [11, 15],
       "wyscout": "ldmf",
@@ -3849,7 +3644,6 @@
     },
     {
       "code": "RW",
-      "opta": 7,
       "slot": 8,
       "statsbomb": [17, 12, 18],
       "wyscout": "ramf",
@@ -3858,7 +3652,6 @@
     },
     {
       "code": "CAM",
-      "opta": 10,
       "slot": 9,
       "statsbomb": [19],
       "wyscout": "amf",
@@ -3867,7 +3660,6 @@
     },
     {
       "code": "LW",
-      "opta": 11,
       "slot": 10,
       "statsbomb": [21, 16, 20],
       "wyscout": "lamf",
@@ -3876,7 +3668,6 @@
     },
     {
       "code": "ST",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [23],
       "wyscout": "cf",
@@ -3887,77 +3678,66 @@
   "424": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "x": 10.0,
       "y": 50.0
     },
     {
       "code": "RB",
-      "opta": 2,
       "slot": 2,
       "x": 26.0,
       "y": 12.5
     },
     {
       "code": "RCB",
-      "opta": 5,
       "slot": 3,
       "x": 26.0,
       "y": 37.5
     },
     {
       "code": "LCB",
-      "opta": 6,
       "slot": 4,
       "x": 26.0,
       "y": 62.5
     },
     {
       "code": "LB",
-      "opta": 3,
       "slot": 5,
       "x": 26.0,
       "y": 87.5
     },
     {
       "code": "RDM",
-      "opta": 4,
       "slot": 6,
       "x": 42.0,
       "y": 30.0
     },
     {
       "code": "LDM",
-      "opta": 8,
       "slot": 7,
       "x": 42.0,
       "y": 70.0
     },
     {
       "code": "RW",
-      "opta": 7,
       "slot": 8,
       "x": 74.0,
       "y": 12.5
     },
     {
       "code": "LW",
-      "opta": 11,
       "slot": 9,
       "x": 74.0,
       "y": 87.5
     },
     {
       "code": "RCF",
-      "opta": 9,
       "slot": 10,
       "x": 90.0,
       "y": 37.5
     },
     {
       "code": "LCF",
-      "opta": 10,
       "slot": 11,
       "x": 90.0,
       "y": 62.5
@@ -4103,7 +3883,6 @@
   "4312": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -4112,7 +3891,6 @@
     },
     {
       "code": "RB",
-      "opta": 2,
       "slot": 2,
       "statsbomb": [2],
       "wyscout": "rb",
@@ -4121,7 +3899,6 @@
     },
     {
       "code": "RCB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [3],
       "wyscout": "rcb",
@@ -4130,7 +3907,6 @@
     },
     {
       "code": "LCB",
-      "opta": 6,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb",
@@ -4139,7 +3915,6 @@
     },
     {
       "code": "LB",
-      "opta": 3,
       "slot": 5,
       "statsbomb": [6],
       "wyscout": "lb",
@@ -4148,7 +3923,6 @@
     },
     {
       "code": "RCM",
-      "opta": 7,
       "slot": 6,
       "statsbomb": [13, 9],
       "wyscout": "rcmf3",
@@ -4157,7 +3931,6 @@
     },
     {
       "code": "CM",
-      "opta": 4,
       "slot": 7,
       "statsbomb": [14, 10],
       "wyscout": "dmf",
@@ -4166,7 +3939,6 @@
     },
     {
       "code": "LCM",
-      "opta": 11,
       "slot": 8,
       "statsbomb": [15, 11],
       "wyscout": "lcmf3",
@@ -4175,7 +3947,6 @@
     },
     {
       "code": "CAM",
-      "opta": 8,
       "slot": 9,
       "statsbomb": [19],
       "wyscout": "amf",
@@ -4184,7 +3955,6 @@
     },
     {
       "code": "RCF",
-      "opta": 9,
       "slot": 10,
       "statsbomb": [22],
       "wyscout": "ss",
@@ -4193,7 +3963,6 @@
     },
     {
       "code": "LCF",
-      "opta": 10,
       "slot": 11,
       "statsbomb": [24],
       "wyscout": "cf",
@@ -4276,7 +4045,6 @@
   "4321": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -4285,7 +4053,6 @@
     },
     {
       "code": "RB",
-      "opta": 2,
       "slot": 2,
       "statsbomb": [2],
       "wyscout": "rb",
@@ -4294,7 +4061,6 @@
     },
     {
       "code": "RCB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [3],
       "wyscout": "rcb",
@@ -4303,7 +4069,6 @@
     },
     {
       "code": "LCB",
-      "opta": 6,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb",
@@ -4312,7 +4077,6 @@
     },
     {
       "code": "LB",
-      "opta": 3,
       "slot": 5,
       "statsbomb": [6],
       "wyscout": "lb",
@@ -4321,7 +4085,6 @@
     },
     {
       "code": "RCM",
-      "opta": 8,
       "slot": 6,
       "statsbomb": [13, 12],
       "wyscout": "rcmf3",
@@ -4330,7 +4093,6 @@
     },
     {
       "code": "CM",
-      "opta": 4,
       "slot": 7,
       "statsbomb": [14, 10],
       "wyscout": "dmf",
@@ -4339,7 +4101,6 @@
     },
     {
       "code": "LCM",
-      "opta": 7,
       "slot": 8,
       "statsbomb": [15, 16],
       "wyscout": "lcmf3",
@@ -4348,7 +4109,6 @@
     },
     {
       "code": "RW",
-      "opta": 10,
       "slot": 9,
       "statsbomb": [17, 18],
       "wyscout": "ramf",
@@ -4357,7 +4117,6 @@
     },
     {
       "code": "LW",
-      "opta": 11,
       "slot": 10,
       "statsbomb": [21, 20],
       "wyscout": "lamf",
@@ -4366,7 +4125,6 @@
     },
     {
       "code": "ST",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [23, 25],
       "wyscout": "cf",
@@ -4377,7 +4135,6 @@
   "433": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -4386,7 +4143,6 @@
     },
     {
       "code": "RB",
-      "opta": 2,
       "slot": 2,
       "statsbomb": [2],
       "wyscout": "rb",
@@ -4395,7 +4151,6 @@
     },
     {
       "code": "RCB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [3],
       "wyscout": "rcb",
@@ -4404,7 +4159,6 @@
     },
     {
       "code": "LCB",
-      "opta": 6,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb",
@@ -4413,7 +4167,6 @@
     },
     {
       "code": "LB",
-      "opta": 3,
       "slot": 5,
       "statsbomb": [6],
       "wyscout": "lb",
@@ -4422,7 +4175,6 @@
     },
     {
       "code": "CDM",
-      "opta": 4,
       "slot": 6,
       "statsbomb": [10, 14],
       "wyscout": "dmf",
@@ -4431,7 +4183,6 @@
     },
     {
       "code": "RCM",
-      "opta": 7,
       "slot": 7,
       "statsbomb": [13, 12, 9],
       "wyscout": "rcmf3",
@@ -4440,7 +4191,6 @@
     },
     {
       "code": "LCM",
-      "opta": 8,
       "slot": 8,
       "statsbomb": [15, 16, 11],
       "wyscout": "lcmf3",
@@ -4449,7 +4199,6 @@
     },
     {
       "code": "RW",
-      "opta": 10,
       "slot": 9,
       "statsbomb": [17, 22],
       "wyscout": "rwf",
@@ -4458,7 +4207,6 @@
     },
     {
       "code": "LW",
-      "opta": 11,
       "slot": 10,
       "statsbomb": [21, 24],
       "wyscout": "lwf",
@@ -4467,7 +4215,6 @@
     },
     {
       "code": "ST",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [23, 25, 19],
       "wyscout": "cf",
@@ -4615,7 +4362,6 @@
   "4411": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -4624,7 +4370,6 @@
     },
     {
       "code": "RB",
-      "opta": 2,
       "slot": 2,
       "statsbomb": [2],
       "wyscout": "rb",
@@ -4633,7 +4378,6 @@
     },
     {
       "code": "RCB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [3],
       "wyscout": "rcb",
@@ -4642,7 +4386,6 @@
     },
     {
       "code": "LCB",
-      "opta": 6,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb",
@@ -4651,7 +4394,6 @@
     },
     {
       "code": "LB",
-      "opta": 3,
       "slot": 5,
       "statsbomb": [6],
       "wyscout": "lb",
@@ -4660,7 +4402,6 @@
     },
     {
       "code": "RM",
-      "opta": 7,
       "slot": 6,
       "statsbomb": [12, 17],
       "wyscout": "rw",
@@ -4669,7 +4410,6 @@
     },
     {
       "code": "RCM",
-      "opta": 4,
       "slot": 7,
       "statsbomb": [9, 13],
       "wyscout": "rcmf",
@@ -4678,7 +4418,6 @@
     },
     {
       "code": "LCM",
-      "opta": 8,
       "slot": 8,
       "statsbomb": [11, 15],
       "wyscout": "lcmf",
@@ -4687,7 +4426,6 @@
     },
     {
       "code": "LM",
-      "opta": 11,
       "slot": 9,
       "statsbomb": [16, 21],
       "wyscout": "lw",
@@ -4696,7 +4434,6 @@
     },
     {
       "code": "CAM",
-      "opta": 10,
       "slot": 10,
       "statsbomb": [19, 25],
       "wyscout": "amf",
@@ -4705,7 +4442,6 @@
     },
     {
       "code": "ST",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [23],
       "wyscout": "cf",
@@ -4716,7 +4452,6 @@
   "442": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -4725,7 +4460,6 @@
     },
     {
       "code": "RB",
-      "opta": 2,
       "slot": 2,
       "statsbomb": [2],
       "wyscout": "rb",
@@ -4734,7 +4468,6 @@
     },
     {
       "code": "RCB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [3],
       "wyscout": "rcb",
@@ -4743,7 +4476,6 @@
     },
     {
       "code": "LCB",
-      "opta": 6,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb",
@@ -4752,7 +4484,6 @@
     },
     {
       "code": "LB",
-      "opta": 3,
       "slot": 5,
       "statsbomb": [6],
       "wyscout": "lb",
@@ -4761,7 +4492,6 @@
     },
     {
       "code": "RM",
-      "opta": 7,
       "slot": 6,
       "statsbomb": [12, 17],
       "wyscout": "rw",
@@ -4770,7 +4500,6 @@
     },
     {
       "code": "RCM",
-      "opta": 4,
       "slot": 7,
       "statsbomb": [13, 9],
       "wyscout": "rcmf",
@@ -4779,7 +4508,6 @@
     },
     {
       "code": "LCM",
-      "opta": 8,
       "slot": 8,
       "statsbomb": [15, 11],
       "wyscout": "lcmf",
@@ -4788,7 +4516,6 @@
     },
     {
       "code": "LM",
-      "opta": 11,
       "slot": 9,
       "statsbomb": [16, 21],
       "wyscout": "lw",
@@ -4797,7 +4524,6 @@
     },
     {
       "code": "RCF",
-      "opta": 10,
       "slot": 10,
       "statsbomb": [22],
       "wyscout": "ss",
@@ -4806,7 +4532,6 @@
     },
     {
       "code": "LCF",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [24],
       "wyscout": "cf",
@@ -4817,7 +4542,6 @@
   "451": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -4826,7 +4550,6 @@
     },
     {
       "code": "RB",
-      "opta": 2,
       "slot": 2,
       "statsbomb": [2],
       "wyscout": "rb",
@@ -4835,7 +4558,6 @@
     },
     {
       "code": "RCB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [3],
       "wyscout": "rcb",
@@ -4844,7 +4566,6 @@
     },
     {
       "code": "LCB",
-      "opta": 6,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb",
@@ -4853,7 +4574,6 @@
     },
     {
       "code": "LB",
-      "opta": 3,
       "slot": 5,
       "statsbomb": [6],
       "wyscout": "lb",
@@ -4862,7 +4582,6 @@
     },
     {
       "code": "RM",
-      "opta": 7,
       "slot": 6,
       "statsbomb": [12, 17],
       "wyscout": "rw",
@@ -4871,7 +4590,6 @@
     },
     {
       "code": "RCM",
-      "opta": 4,
       "slot": 7,
       "statsbomb": [13, 9],
       "wyscout": "rcmf3",
@@ -4880,7 +4598,6 @@
     },
     {
       "code": "CM",
-      "opta": 10,
       "slot": 8,
       "statsbomb": [10, 14, 19],
       "wyscout": "dmf",
@@ -4889,7 +4606,6 @@
     },
     {
       "code": "LCM",
-      "opta": 8,
       "slot": 9,
       "statsbomb": [15, 11],
       "wyscout": "lcmf3",
@@ -4898,7 +4614,6 @@
     },
     {
       "code": "LM",
-      "opta": 11,
       "slot": 10,
       "statsbomb": [16, 21],
       "wyscout": "lw",
@@ -4907,7 +4622,6 @@
     },
     {
       "code": "ST",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [23, 25],
       "wyscout": "cf",
@@ -5134,7 +4848,6 @@
   "532": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -5143,7 +4856,6 @@
     },
     {
       "code": "RB",
-      "opta": 2,
       "slot": 2,
       "statsbomb": [2, 7],
       "wyscout": "rb5",
@@ -5152,7 +4864,6 @@
     },
     {
       "code": "RCB",
-      "opta": 6,
       "slot": 3,
       "statsbomb": [3],
       "wyscout": "rcb3",
@@ -5161,7 +4872,6 @@
     },
     {
       "code": "CB",
-      "opta": 5,
       "slot": 4,
       "statsbomb": [4],
       "wyscout": "cb",
@@ -5170,7 +4880,6 @@
     },
     {
       "code": "LCB",
-      "opta": 4,
       "slot": 5,
       "statsbomb": [5],
       "wyscout": "lcb3",
@@ -5179,7 +4888,6 @@
     },
     {
       "code": "LB",
-      "opta": 3,
       "slot": 6,
       "statsbomb": [6, 8],
       "wyscout": "lb5",
@@ -5188,7 +4896,6 @@
     },
     {
       "code": "CDM",
-      "opta": 8,
       "slot": 7,
       "statsbomb": [10, 14],
       "wyscout": "dmf",
@@ -5197,7 +4904,6 @@
     },
     {
       "code": "RCM",
-      "opta": 7,
       "slot": 8,
       "statsbomb": [13, 12, 18],
       "wyscout": "rcmf3",
@@ -5206,7 +4912,6 @@
     },
     {
       "code": "LCM",
-      "opta": 11,
       "slot": 9,
       "statsbomb": [15, 16, 20],
       "wyscout": "lcmf3",
@@ -5215,7 +4920,6 @@
     },
     {
       "code": "RCF",
-      "opta": 10,
       "slot": 10,
       "statsbomb": [22],
       "wyscout": "ss",
@@ -5224,7 +4928,6 @@
     },
     {
       "code": "LCF",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [24],
       "wyscout": "cf",
@@ -5235,7 +4938,6 @@
   "532flat": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -5244,7 +4946,6 @@
     },
     {
       "code": "RCB",
-      "opta": 6,
       "slot": 2,
       "statsbomb": [3],
       "wyscout": "rcb3",
@@ -5253,7 +4954,6 @@
     },
     {
       "code": "CB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [4],
       "wyscout": "cb",
@@ -5262,7 +4962,6 @@
     },
     {
       "code": "LCB",
-      "opta": 4,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb3",
@@ -5271,7 +4970,6 @@
     },
     {
       "code": "RB",
-      "opta": 2,
       "slot": 5,
       "statsbomb": [7, 12, 17],
       "wyscout": "rwb",
@@ -5280,7 +4978,6 @@
     },
     {
       "code": "LB",
-      "opta": 3,
       "slot": 6,
       "statsbomb": [8, 16, 21],
       "wyscout": "lwb",
@@ -5289,7 +4986,6 @@
     },
     {
       "code": "RCM",
-      "opta": 7,
       "slot": 7,
       "statsbomb": [13, 18],
       "wyscout": "rcmf3",
@@ -5298,7 +4994,6 @@
     },
     {
       "code": "CM",
-      "opta": 11,
       "slot": 8,
       "statsbomb": [10, 14],
       "wyscout": "dmf",
@@ -5307,7 +5002,6 @@
     },
     {
       "code": "LCM",
-      "opta": 8,
       "slot": 9,
       "statsbomb": [15, 20],
       "wyscout": "lcmf3",
@@ -5316,7 +5010,6 @@
     },
     {
       "code": "RCF",
-      "opta": 10,
       "slot": 10,
       "statsbomb": [22],
       "wyscout": "ss",
@@ -5325,7 +5018,6 @@
     },
     {
       "code": "LCF",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [24],
       "wyscout": "cf",
@@ -5336,7 +5028,6 @@
   "541": [
     {
       "code": "GK",
-      "opta": 1,
       "slot": 1,
       "statsbomb": [1],
       "wyscout": "gk",
@@ -5345,7 +5036,6 @@
     },
     {
       "code": "RCB",
-      "opta": 6,
       "slot": 2,
       "statsbomb": [3],
       "wyscout": "rcb3",
@@ -5354,7 +5044,6 @@
     },
     {
       "code": "CB",
-      "opta": 5,
       "slot": 3,
       "statsbomb": [4],
       "wyscout": "cb",
@@ -5363,7 +5052,6 @@
     },
     {
       "code": "LCB",
-      "opta": 4,
       "slot": 4,
       "statsbomb": [5],
       "wyscout": "lcb3",
@@ -5372,7 +5060,6 @@
     },
     {
       "code": "RB",
-      "opta": 2,
       "slot": 5,
       "statsbomb": [2, 7],
       "wyscout": "rb5",
@@ -5381,7 +5068,6 @@
     },
     {
       "code": "LB",
-      "opta": 3,
       "slot": 6,
       "statsbomb": [6, 8],
       "wyscout": "lb5",
@@ -5390,7 +5076,6 @@
     },
     {
       "code": "RM",
-      "opta": 7,
       "slot": 7,
       "statsbomb": [12, 18, 17],
       "wyscout": "rw",
@@ -5399,7 +5084,6 @@
     },
     {
       "code": "RCM",
-      "opta": 8,
       "slot": 8,
       "statsbomb": [13, 9],
       "wyscout": "rcmf",
@@ -5408,7 +5092,6 @@
     },
     {
       "code": "LCM",
-      "opta": 10,
       "slot": 9,
       "statsbomb": [15, 11],
       "wyscout": "lcmf",
@@ -5417,7 +5100,6 @@
     },
     {
       "code": "LM",
-      "opta": 11,
       "slot": 10,
       "statsbomb": [16, 20, 21],
       "wyscout": "lw",
@@ -5426,7 +5108,6 @@
     },
     {
       "code": "ST",
-      "opta": 9,
       "slot": 11,
       "statsbomb": [23],
       "wyscout": "cf",

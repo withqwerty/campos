@@ -11,7 +11,7 @@ export type SecondSpectrumDirection = "increasing-x" | "decreasing-x";
 export type SecondSpectrumTrackingPlayer = {
   playerId?: string | number | null;
   ssiId?: string | number | null;
-  optaId?: string | number | null;
+  crosswalkPlayerId?: string | number | null;
   number?: string | number | null;
   shirtNumber?: string | number | null;
   xyz: readonly [number, number, number] | readonly [number, number];
@@ -114,7 +114,7 @@ function mapPlayer(
     [player.xyz[0], player.xyz[1]],
     pitchDimensions,
   );
-  const playerId = player.playerId ?? player.ssiId ?? player.optaId;
+  const playerId = player.playerId ?? player.ssiId ?? player.crosswalkPlayerId;
   if (playerId == null || playerId === "") {
     throw new Error(
       `Second Spectrum ${side} player in frame ${frameId} requires a stable player identifier.`,
@@ -124,7 +124,8 @@ function mapPlayer(
   return {
     side,
     playerId: String(playerId),
-    optaId: player.optaId == null ? null : String(player.optaId),
+    crosswalkPlayerId:
+      player.crosswalkPlayerId == null ? null : String(player.crosswalkPlayerId),
     shirtNumber: numericShirt(player.shirtNumber ?? player.number),
     x: projected.x,
     y: projected.y,

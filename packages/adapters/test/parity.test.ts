@@ -2,10 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { StatsBombEvent, StatsBombMatchInfo } from "../src/statsbomb/parse";
 import { fromStatsBomb } from "../src/statsbomb/index.js";
-import { fromOpta } from "../src/opta/index.js";
-import { parseOptaSquads } from "../src/opta/parse-squads.js";
 import argVsFra from "./fixtures/statsbomb/raw-extra-time-argentina-vs-france.json";
-import { homeLineupEvent, squadsFile } from "./opta/statsperform-lineups";
 
 /**
  * Cross-provider parity test using the 2022 World Cup Final (Argentina vs France).
@@ -115,91 +112,5 @@ describe("cross-provider parity", () => {
       // id format: "<matchId>:<providerEventId>"
       expect(shot.id).toMatch(/^3869685:/);
     }
-  });
-});
-
-/**
- * Structural invariants for the Opta formation adapter: 11 players, valid
- * mplsoccer keys, fully populated positionCode/playerId/number, and no color
- * fields (colors are a consumer/renderer responsibility, not an adapter one).
- *
- * Uses the public Stats Perform (kloppy test data) Hamburger SV vs Sandhausen
- * typeId 34 lineup event and squads, shared via ./opta/statsperform-lineups.
- */
-
-describe("Opta formation adapter invariants", () => {
-  it("emits exactly 11 players with slots 1-11", () => {
-    const optaResult = fromOpta.formations(homeLineupEvent, {
-      squads: parseOptaSquads(squadsFile),
-    });
-
-    expect(optaResult.players).toHaveLength(11);
-
-    const optaSlots = optaResult.players
-      .map((p) => p.slot)
-      .filter((s): s is number => typeof s === "number")
-      .sort((a, b) => a - b);
-    expect(optaSlots).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
-  });
-
-  it("emits valid mplsoccer formation keys", () => {
-    const optaResult = fromOpta.formations(homeLineupEvent, {
-      squads: parseOptaSquads(squadsFile),
-    });
-
-    // mplsoccer convention: non-hyphenated lowercase alphanumeric (e.g. "433", "4231", "352d")
-    expect(optaResult.formation).toMatch(/^[a-z0-9]+$/);
-  });
-
-  it("populates positionCode for every starter", () => {
-    const optaResult = fromOpta.formations(homeLineupEvent, {
-      squads: parseOptaSquads(squadsFile),
-    });
-
-    expect(
-      optaResult.players.every(
-        (p) => typeof p.positionCode === "string" && p.positionCode.length > 0,
-      ),
-    ).toBe(true);
-  });
-
-  it("populates playerId for every starter (as string)", () => {
-    const optaResult = fromOpta.formations(homeLineupEvent, {
-      squads: parseOptaSquads(squadsFile),
-    });
-
-    expect(
-      optaResult.players.every(
-        (p) => typeof p.playerId === "string" && p.playerId.length > 0,
-      ),
-    ).toBe(true);
-  });
-
-  it("populates number for every starter", () => {
-    const optaResult = fromOpta.formations(homeLineupEvent, {
-      squads: parseOptaSquads(squadsFile),
-    });
-
-    expect(
-      optaResult.players.every(
-        (p) => typeof p.number === "number" && !Number.isNaN(p.number),
-      ),
-    ).toBe(true);
-  });
-
-  it("does not emit teamColor (consumer responsibility)", () => {
-    const optaResult = fromOpta.formations(homeLineupEvent, {
-      squads: parseOptaSquads(squadsFile),
-    });
-
-    expect(optaResult.teamColor).toBeUndefined();
-  });
-
-  it("does not emit per-player color (consumer responsibility)", () => {
-    const optaResult = fromOpta.formations(homeLineupEvent, {
-      squads: parseOptaSquads(squadsFile),
-    });
-
-    expect(optaResult.players.every((p) => p.color === undefined)).toBe(true);
   });
 });

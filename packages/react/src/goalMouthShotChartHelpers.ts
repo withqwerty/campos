@@ -156,7 +156,7 @@ export function scaleGoalMouthMarkerSize(
 
 /**
  * Resolve the outcome colour for a shot, merging caller overrides over the
- * default Opta-editorial palette. Exported for legend rendering.
+ * default editorial palette. Exported for legend rendering.
  */
 export function goalMouthOutcomeColor(
   outcome: ShotEvent["outcome"],

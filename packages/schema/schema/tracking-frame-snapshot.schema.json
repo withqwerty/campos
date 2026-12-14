@@ -78,7 +78,15 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["side", "playerId", "optaId", "shirtNumber", "x", "y", "speed"],
+        "required": [
+          "side",
+          "playerId",
+          "crosswalkPlayerId",
+          "shirtNumber",
+          "x",
+          "y",
+          "speed"
+        ],
         "additionalProperties": false,
         "properties": {
           "side": {
@@ -89,9 +97,9 @@
             "type": "string",
             "description": "Stable provider player identifier for this tracking feed."
           },
-          "optaId": {
+          "crosswalkPlayerId": {
             "type": ["string", "null"],
-            "description": "Opta player identifier when the provider crosswalk supplies it."
+            "description": "Secondary player identifier when the provider crosswalk supplies it."
           },
           "shirtNumber": {
             "type": ["number", "null"],

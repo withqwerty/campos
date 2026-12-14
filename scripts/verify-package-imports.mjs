@@ -16,7 +16,6 @@ const packages = [
     name: "@withqwerty/campos-adapters",
     entry: "packages/adapters/dist/index.js",
     validate(module) {
-      assert.equal(typeof module.fromOpta?.shots, "function");
       assert.equal(typeof module.fromStatsBomb?.shots, "function");
       assert.equal(typeof module.fromWyscout?.events, "function");
     },

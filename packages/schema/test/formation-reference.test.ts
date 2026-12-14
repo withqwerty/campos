@@ -4,11 +4,9 @@ import {
   allFormationKeys,
   getFormationPositions,
   getFormationSlot,
-  getMplSlotForOptaSlot,
   isValidFormationKey,
   parseFormationKey,
 } from "../src/formation";
-import { optaFormationIdToKey } from "../src/formation-opta-ids";
 
 describe("schema formation reference helpers", () => {
   it("exposes the full mplsoccer formation table", () => {
@@ -34,15 +32,8 @@ describe("schema formation reference helpers", () => {
     }).toThrow();
   });
 
-  it("maps Opta formation IDs onto known formation keys", () => {
-    expect(optaFormationIdToKey("8")).toBe("4231");
-    expect(optaFormationIdToKey(4)).toBe("433");
-  });
-
-  it("translates Opta slots using the shared reference seam", () => {
-    const mplSlot = getMplSlotForOptaSlot("4231", 4);
-
-    expect(mplSlot).toBe(7);
-    expect(getFormationSlot("4231", mplSlot as number).code).toBe("LDM");
+  it("looks up a position by slot number", () => {
+    expect(getFormationSlot("4231", 7).code).toBe("LDM");
+    expect(() => getFormationSlot("4231", 12)).toThrow();
   });
 });

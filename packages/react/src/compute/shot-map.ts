@@ -83,7 +83,7 @@ export type ShotMapLayoutModel = {
   minPlotHeightRatio: number;
 };
 
-export type ShotMapPreset = "opta" | "statsbomb";
+export type ShotMapPreset = "hollow" | "statsbomb";
 
 export type ShotMapModel = {
   meta: {
@@ -272,10 +272,10 @@ function colorForOutcome(outcome: Shot["outcome"]): string {
   }
 }
 
-// ─── Preset: Opta ───────────────────────────────────────────────────
+// ─── Preset: hollow ─────────────────────────────────────────────────
 // Size = xG, fill/hollow = goal vs non-goal, all circles, clean editorial look
 
-function optaShapeKey(): ShotMapShapeKey {
+function hollowShapeKey(): ShotMapShapeKey {
   return "circle";
 }
 
@@ -286,7 +286,7 @@ type MarkerSizeRange = {
 };
 
 const MARKER_SIZE_RANGE_BY_PRESET: Record<ShotMapPreset, MarkerSizeRange> = {
-  opta: {
+  hollow: {
     fallbackRadius: 0.7,
     minRadius: 0.7,
     maxRadius: 2.1,
@@ -298,21 +298,21 @@ const MARKER_SIZE_RANGE_BY_PRESET: Record<ShotMapPreset, MarkerSizeRange> = {
   },
 };
 
-const OPTA_ACCENT = "#e04162";
-const OPTA_MUTED = "#8792a8";
+const HOLLOW_ACCENT = "#e04162";
+const HOLLOW_MUTED = "#8792a8";
 
-function optaMarkerStyle(
+function hollowMarkerStyle(
   shot: Shot,
   hasXg: boolean,
 ): { fill: string; stroke: string; fillOpacity: number } {
   const isGoal = shot.outcome === "goal";
   if (isGoal) {
-    return { fill: OPTA_ACCENT, stroke: OPTA_ACCENT, fillOpacity: 1 };
+    return { fill: HOLLOW_ACCENT, stroke: HOLLOW_ACCENT, fillOpacity: 1 };
   }
   // Non-goals are hollow outlines
   return {
     fill: "transparent",
-    stroke: hasXg ? OPTA_ACCENT : OPTA_MUTED,
+    stroke: hasXg ? HOLLOW_ACCENT : HOLLOW_MUTED,
     fillOpacity: 0,
   };
 }
@@ -462,11 +462,11 @@ function buildTooltipRows(shot: Shot, hasXg: boolean): ShotMapTooltipModel {
 
 // ─── Legend builders ────────────────────────────────────────────────
 
-function buildOptaLegend(shots: readonly Shot[]): LegendGroup[] {
+function buildHollowLegend(shots: readonly Shot[]): LegendGroup[] {
   const hasGoals = shots.some((s) => s.outcome === "goal");
   const hasNonGoals = shots.some((s) => s.outcome !== "goal");
   const items: LegendGroup["items"] = [];
-  if (hasGoals) items.push({ key: "goal", label: "Goal", color: OPTA_ACCENT });
+  if (hasGoals) items.push({ key: "goal", label: "Goal", color: HOLLOW_ACCENT });
   if (hasNonGoals) items.push({ key: "shot", label: "Shot" });
   return items.length > 0 ? [{ kind: "outline", items }] : [];
 }
@@ -525,11 +525,11 @@ const SIZE_SCALE_SAMPLES = [0.05, 0.15, 0.3, 0.5, 0.8];
  * Compute a renderer-neutral semantic model for the Campos ShotMap.
  *
  * Supports two presets:
- * - **opta** (default): size=xG, filled=goal, hollow=non-goal, all circles
+ * - **hollow** (default): size=xG, filled=goal, hollow=non-goal, all circles
  * - **statsbomb**: size=xG, color=xG gradient, shape=context+bodyPart
  */
 export function computeShotMap(input: ComputeShotMapInput): ShotMapModel {
-  const preset = input.preset ?? "opta";
+  const preset = input.preset ?? "hollow";
   const colorBy = preset === "statsbomb" ? "xg" : "outcome";
   const crop = input.crop ?? "half";
   const attackingDirection = input.attackingDirection ?? "up";
@@ -580,12 +580,12 @@ export function computeShotMap(input: ComputeShotMapInput): ShotMapModel {
   const scaleName = input.colorScale ?? "magma";
   const stops = COLOR_SCALE_STOPS[scaleName];
 
-  const shapeKeyFn = preset === "opta" ? optaShapeKey : SHAPE_BY_FN[shapeBy];
+  const shapeKeyFn = preset === "hollow" ? hollowShapeKey : SHAPE_BY_FN[shapeBy];
   const sizeFn = createMarkerSizeResolver(preset, sharedSizeDomain);
   const styleFn =
     preset === "statsbomb"
       ? (shot: Shot, xg: boolean) => statsbombMarkerStyle(shot, xg, stops)
-      : optaMarkerStyle;
+      : hollowMarkerStyle;
 
   const markers = plottableShots.map((shot) => {
     const style = styleFn(shot, hasXg);
@@ -618,7 +618,7 @@ export function computeShotMap(input: ComputeShotMapInput): ShotMapModel {
   if (preset === "statsbomb") {
     legendGroups = buildStatsbombLegend(plottableShots, colorBy, shapeBy);
   } else {
-    legendGroups = buildOptaLegend(plottableShots);
+    legendGroups = buildHollowLegend(plottableShots);
   }
 
   const headerItems: HeaderStatsItem[] = [
@@ -629,9 +629,9 @@ export function computeShotMap(input: ComputeShotMapInput): ShotMapModel {
     headerItems.push({ label: "xG", value: formatStatNumber(xgTotal) });
   }
 
-  // Opta: size scale, no color bar. StatsBomb: color bar when colorBy=xg.
+  // hollow: size scale, no color bar. StatsBomb: color bar when colorBy=xg.
   const showColorBar = preset === "statsbomb" && hasXg;
-  const showSizeScale = preset === "opta" && hasXg;
+  const showSizeScale = preset === "hollow" && hasXg;
 
   return {
     meta: {

@@ -4,7 +4,7 @@
  * Source: **synthetic** — modelled on the canonical per-90 aging curve for
  * attacking midfielders from public-domain football-analytics literature.
  * Shape reproduces the "accelerates into mid-20s, peaks at 27, slow
- * decline" pattern you see in FBref-style per-90 output.
+ * decline" pattern you see in typical per-90 output.
  * Values are illustrative — do not cite as real data.
  *
  * Extracted: 2026-04-19.

@@ -15,7 +15,7 @@ commit conventions. Everything below adds only Claude-specific notes on top.
   page in a browser and verify the rendered output before declaring the task
   complete. Passing typecheck, tests, and build is necessary but not sufficient
   for visual correctness.
-- When unsure about provider-specific data shapes — Opta qualifier IDs,
+- When unsure about provider-specific data shapes — Wyscout tags,
   StatsBomb event types, coordinate origins — prefer reading the provider docs
   or canonical reference implementations (e.g. `kloppy`, `mplsoccer`) over
   guessing from training data. Provider mappings drift; guesses cost trust.

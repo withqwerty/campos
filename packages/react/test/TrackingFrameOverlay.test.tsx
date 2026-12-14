@@ -25,7 +25,7 @@ const frame: TrackingFrameSnapshot = {
     {
       side: "home",
       playerId: "home-1",
-      optaId: null,
+      crosswalkPlayerId: null,
       shirtNumber: 9,
       x: 20,
       y: 30,
@@ -34,7 +34,7 @@ const frame: TrackingFrameSnapshot = {
     {
       side: "away",
       playerId: "away-1",
-      optaId: null,
+      crosswalkPlayerId: null,
       shirtNumber: null,
       x: 80,
       y: 70,
@@ -53,7 +53,7 @@ const fullFrame: TrackingFrameSnapshot = {
     ...Array.from({ length: 11 }, (_, index) => ({
       side: "home" as const,
       playerId: `home-${index + 1}`,
-      optaId: null,
+      crosswalkPlayerId: null,
       shirtNumber: index + 1,
       x: 8 + index * 4,
       y: 10 + index * 7,
@@ -62,7 +62,7 @@ const fullFrame: TrackingFrameSnapshot = {
     ...Array.from({ length: 11 }, (_, index) => ({
       side: "away" as const,
       playerId: `away-${index + 1}`,
-      optaId: null,
+      crosswalkPlayerId: null,
       shirtNumber: index + 1,
       x: 52 + index * 4,
       y: 10 + index * 7,

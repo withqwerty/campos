@@ -14,7 +14,7 @@ import {
 } from "../src/index";
 import { ShotMapStaticSvg } from "../src/ShotMap.js";
 
-// Default preset is "opta": size=xG, filled goals, hollow non-goals, all circles.
+// Default preset is "hollow": size=xG, filled goals, hollow non-goals, all circles.
 
 afterEach(cleanup);
 
@@ -38,7 +38,7 @@ const shots: ComputeShotMapInput["shots"] = [
     isOwnGoal: false,
     isPenalty: false,
     context: "regular-play",
-    provider: "opta",
+    provider: "statsbomb",
     providerEventId: "75",
   },
   {
@@ -60,7 +60,7 @@ const shots: ComputeShotMapInput["shots"] = [
     isOwnGoal: false,
     isPenalty: false,
     context: "regular-play",
-    provider: "opta",
+    provider: "statsbomb",
     providerEventId: "203",
   },
 ];
@@ -383,10 +383,10 @@ describe("<ShotMap /> — rendering", () => {
     expect(marker).toHaveAttribute("stroke", "#ff0000");
   });
 
-  it("renders all circles in opta preset (default)", () => {
+  it("renders all circles in hollow preset (default)", () => {
     const { container } = render(<ShotMap shots={[...shots, ...headShot]} />);
 
-    // Opta preset: all markers are circles regardless of bodyPart
+    // Hollow preset: all markers are circles regardless of bodyPart
     const markerCircles = container.querySelectorAll('g[role="button"] circle');
     expect(markerCircles.length).toBe(3); // 2 foot + 1 head, all circles
   });
